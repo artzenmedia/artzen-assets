@@ -203,7 +203,7 @@
   });
 
   /* ---- buy bar: on once the hero has scrolled past (it never sits on the video), off again at the closing buy box ---- */
-  var bar = document.getElementById('bar'), heroA = document.querySelector('.hero__media') || document.getElementById('heroActions'), finA = document.getElementById('finalActions');
+  var bar = document.getElementById('bar'), heroA = document.querySelector('.hero') || document.getElementById('heroActions'), finA = document.getElementById('finalActions');
   if (bar && heroA && finA && 'IntersectionObserver' in window) {
     var heroIn = true, finIn = false;
     var set = function () {

@@ -103,18 +103,21 @@ b, strong { font-weight: 500; }
 html.is-scrubbing, html.is-scrubbing * { cursor: grabbing !important; }
 html.is-scrubbing { -webkit-user-select: none; user-select: none; }
 
-/* ---------- hero: the pack video under a black scrim, the words on it ---------- */
-.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; height: calc(100svh - var(--head) - var(--ruler)); min-height: 600px; max-height: 1000px; overflow: hidden; background: #000; }
-.hero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.hero__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
-.hero__v--wide { object-position: 50% 100%; } /* crop from the top, so the video's own big text stays clear of the title */
+/* ---------- hero: the pack video fills the screen above the words and fades into the page under them, so the
+   video's own lockups ("41 ANIMATIONS", "DRAG & DROP") always sit above the title, never behind it, at any size.
+   The poster is the backdrop: if a device can't play the video, the poster shows instead of black ---------- */
+.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; height: calc(100svh - var(--head) - var(--ruler)); min-height: 600px; max-height: 1000px; overflow: hidden; background: var(--bg); }
+.hero__media { position: relative; z-index: -1; flex: 1 1 auto; min-height: 0; margin-bottom: -112px; overflow: hidden;
+  background: var(--bg) url(/assets/posters/hero-cover.jpg) 50% 50% / cover no-repeat; }
+.hero__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
+.hero__v--wide { object-position: 50% 50%; }
 .hero__v--tall { display: none; }
 .hero__media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(180deg, rgba(12, 12, 12, .6) 0%, rgba(12, 12, 12, 0) 22%),
-    linear-gradient(180deg, rgba(12, 12, 12, 0) 40%, rgba(12, 12, 12, .86) 62%, #0C0C0C 100%),
-    rgba(0, 0, 0, .45); }
-.hero__in { margin-top: auto; padding-bottom: 36px; }
+    linear-gradient(180deg, rgba(12, 12, 12, 0) calc(100% - 270px), rgba(12, 12, 12, .9) calc(100% - 96px), #0C0C0C 100%),
+    rgba(0, 0, 0, .36); }
+.hero__in { position: relative; padding-bottom: 36px; }
 .hero__status { margin-bottom: 22px; color: var(--soft); }
 .hero__title { font-size: clamp(52px, 7vw, 116px); line-height: .9; letter-spacing: -.05em; }
 .hero__l1, .hero__l2 { display: block; white-space: nowrap; }
@@ -342,7 +345,8 @@ html.is-scrubbing { -webkit-user-select: none; user-select: none; }
    its payoff (the pack card, "41 ANIMATIONS", "DRAG & DROP") left clear underneath */
 @media (orientation: portrait) {
   .hero { display: grid; grid-template-rows: auto minmax(71vw, auto); height: auto; min-height: 0; max-height: none; }
-  .hero__media { position: relative; inset: auto; grid-row: 1 / span 2; grid-column: 1; align-self: end; aspect-ratio: 9 / 16; }
+  .hero__media { grid-row: 1 / span 2; grid-column: 1; align-self: end; aspect-ratio: 9 / 16; margin-bottom: 0;
+    background-image: url(/assets/posters/hero-cover-mobile.jpg); background-position: 50% 100%; }
   .hero__v--wide { display: none; }
   .hero__v--tall { display: block; }
   .hero__media::after { background: linear-gradient(180deg, rgba(12, 12, 12, .94) 0%, rgba(12, 12, 12, .88) 52%, rgba(12, 12, 12, .3) 62%, rgba(12, 12, 12, 0) 70%); }
