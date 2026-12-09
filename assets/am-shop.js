@@ -1,27 +1,51 @@
-/* Artzen Media shop — page behaviour for the Arthouse-look pages (pilot on /text, 24 Nov 2026).
-   The timeline ruler, lazy autoplay loops, the YouTube facade, the Properties panel replica, the floating buy bar,
-   "show all reviews", the Polar checkout modal and ?s= channel tagging. window.amTrackCheckout is defined in the
-   page head (Meta Pixel). No dependencies. */
+/* Artzen Media shop: page behaviour for the Arthouse-look pages (restyle pilot on /text, 9 Dec 2026).
+   The header ruler (scroll moves the playhead and the timecode, dragging the ruler scrubs the page), lazy autoplay
+   loops, the hero "Text" animation (from the live page), the YouTube facade, the Properties panel replica, the footer
+   wordmark fit, "show all reviews", the buy bar, ?s= channel tagging and the Polar checkout modal.
+   window.amTrackCheckout is defined in the page head (Meta Pixel). No dependencies. */
 (function () {
   'use strict';
+  var root = document.documentElement;
+  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- the ruler is the page's timeline: scrolling moves the blue playhead ---- */
+  /* ---- the header ruler is the page's timeline: scrolling moves the blue playhead, timecode next to the name.
+     Press or drag anywhere on the ruler and the page scrubs to that point (same as Arthouse) ---- */
   var track = document.querySelector('.ruler__track'), head = document.querySelector('.ruler__head');
-  if (track && head) {
-    var ticking = false;
-    var frame = function () {
-      ticking = false;
-      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      var p = Math.min(1, Math.max(0, scrollY / max));
-      head.style.transform = 'translateX(' + (p * track.clientWidth).toFixed(1) + 'px)';
+  var ruler = document.querySelector('.ruler'), tc = document.querySelector('.tc-read'), scrub = null;
+  var FPS = 24, LENGTH = 90; // the page is a 90 s timeline at 24 fps
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function maxScroll() { return Math.max(1, document.documentElement.scrollHeight - innerHeight); }
+  function place(p) { if (head && track) head.style.transform = 'translateX(' + (p * track.clientWidth).toFixed(1) + 'px)'; }
+  function frame() {
+    var p = Math.min(1, Math.max(0, scrollY / maxScroll()));
+    if (scrub === null) place(p);
+    if (tc) { var f = Math.round(p * LENGTH * FPS), s = Math.floor(f / FPS); tc.textContent = '00:' + pad(Math.floor(s / 60)) + ':' + pad(s % 60) + ':' + pad(f % FPS); }
+  }
+  var ticking = false;
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+  if (ruler && track) {
+    var scrubAt = function (x) {
+      var r = track.getBoundingClientRect(), p = Math.min(1, Math.max(0, (x - r.left) / r.width));
+      place(p);
+      window.scrollTo({ top: Math.round(p * maxScroll()), behavior: 'instant' });
     };
-    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-    addEventListener('resize', frame);
-    frame();
+    var endScrub = function (e) { if (scrub === null || (e && e.pointerId !== scrub)) return; scrub = null; root.classList.remove('is-scrubbing'); frame(); };
+    ruler.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      scrub = e.pointerId;
+      try { ruler.setPointerCapture(e.pointerId); } catch (x) {}
+      root.classList.add('is-scrubbing'); scrubAt(e.clientX); e.preventDefault();
+    });
+    ruler.addEventListener('pointermove', function (e) { if (scrub === e.pointerId) scrubAt(e.clientX); });
+    ruler.addEventListener('pointerup', endScrub);
+    ruler.addEventListener('pointercancel', endScrub);
+    ruler.addEventListener('lostpointercapture', endScrub);
   }
 
   /* ---- lazy autoplay: loops marked data-autoplay only download once they're displayed and near the screen,
-     so the hero a device doesn't show never loads ---- */
+     so the hero cut a device doesn't show never loads ---- */
   var vids = [].slice.call(document.querySelectorAll('video[data-autoplay]'));
   function start(v) {
     v.setAttribute('data-inview', '');
@@ -35,22 +59,61 @@
     }, { rootMargin: '600px 0px' });
     vids.forEach(function (v) { io.observe(v); });
   }
-  /* best-effort kick for browsers that block muted autoplay until the first touch */
   function kick() {
     document.querySelectorAll('video[data-inview]').forEach(function (v) {
-      if (!v.paused || !v.offsetParent) return; // skip hidden ones (the other gallery cut)
+      if (!v.paused || !v.offsetParent) return;
       v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
   }
   ['touchstart', 'click', 'scroll'].forEach(function (ev) { addEventListener(ev, kick, { once: true, passive: true }); });
 
-  /* ---- Ben's glass cards: the rim swipes on as each card scrolls in (CSS .is-in) ---- */
-  if ('IntersectionObserver' in window) {
-    var rimIO = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { rimIO.unobserve(e.target); e.target.classList.add('is-in'); } });
-    }, { threshold: 0.35 });
-    document.querySelectorAll('.glass:not(.glass--live), .rim').forEach(function (el) { rimIO.observe(el); });
-  }
+  /* ---- hero "Text": real text effects on the word, cycling (the live page's animation). Each letter gets its own
+     hand font with a small tilt and a wiggle; scramble, blur, slide, scale, drop, shake, then again ---- */
+  var fxWord = document.getElementById('heroFx');
+  if (fxWord) (function () {
+    var TEXT = 'Text', SCRAMBLE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&';
+    var HAND = ['Caveat', 'Indie Flower', 'Nothing You Could Do', 'Reenie Beanie', 'Shadows Into Light'];
+    function rnd(s) { var x = Math.sin(s) * 10000; return x - Math.floor(x); }
+    var SEED = 1 + Math.floor(Math.random() * 9999), fonts = [], prev = null;
+    for (var i = 0; i < TEXT.length; i++) {
+      var avail = HAND.filter(function (f) { return f !== prev; });
+      fonts.push(prev = avail[Math.floor(rnd(SEED + i) * avail.length)] || HAND[0]);
+    }
+    function build() {
+      fxWord.innerHTML = '';
+      return TEXT.split('').map(function (ch, i) {
+        var outer = document.createElement('span'), ink = document.createElement('span');
+        outer.className = 'fx-char'; outer.style.animationDelay = (i * 0.07) + 's';
+        ink.className = 'fx-ink'; ink.style.fontFamily = '"' + fonts[i] + '", cursive';
+        ink.style.setProperty('--rot', (rnd(SEED + i * 3) * 11 - 5.5).toFixed(2) + 'deg');
+        ink.style.setProperty('--wd', (rnd(SEED + i * 7) * -2.6).toFixed(2) + 's');
+        ink.textContent = ch; outer.appendChild(ink); fxWord.appendChild(outer);
+        return { outer: outer, ink: ink };
+      });
+    }
+    /* lock the word's width in its hand fonts so the scramble never moves the line */
+    function lock() { fxWord.style.width = 'auto'; build(); fxWord.style.width = (Math.ceil(fxWord.getBoundingClientRect().width) + 6) + 'px'; }
+    lock();
+    addEventListener('resize', lock);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
+    if (REDUCE) return; // reduced motion: the word in its hand fonts, still
+    function preset(name, done) {
+      var s = build(); void fxWord.offsetWidth;
+      s.forEach(function (x) { x.outer.classList.add(name); });
+      setTimeout(done, TEXT.length * 70 + 700);
+    }
+    function scramble(done) {
+      var s = build(), steps = 20, step = 0;
+      var iv = setInterval(function () {
+        var p = step / steps;
+        s.forEach(function (x, i) { x.ink.textContent = p * TEXT.length > i ? TEXT[i] : SCRAMBLE[Math.floor(Math.random() * SCRAMBLE.length)]; });
+        if (++step > steps) { clearInterval(iv); s.forEach(function (x, i) { x.ink.textContent = TEXT[i]; }); done(); }
+      }, 45);
+    }
+    var cycle = [scramble, function (d) { preset('blur', d); }, function (d) { preset('slide', d); }, function (d) { preset('scale', d); },
+      function (d) { preset('drop', d); }, function (d) { preset('shake', d); }], ci = 0;
+    (function loop() { var fn = cycle[ci]; ci = (ci + 1) % cycle.length; fn(function () { setTimeout(loop, 1500); }); })();
+  })();
 
   /* ---- sales video: the poster swaps for the YouTube player on click (nothing from YouTube loads before) ---- */
   var vsl = document.getElementById('vslFrame');
@@ -73,22 +136,6 @@
     vsl.addEventListener('click', play);
     vsl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
   }
-
-  /* ---- hero gallery: the thumbnails swap the cut shown in the studio tile; the hidden one pauses ---- */
-  var thumbs = [].slice.call(document.querySelectorAll('.thumb[data-slide]'));
-  thumbs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      var id = t.getAttribute('data-slide');
-      thumbs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
-      document.querySelectorAll('.slide').forEach(function (s) {
-        var on = s.id === id, v = s.querySelector('video');
-        s.classList.toggle('is-on', on);
-        if (!v) return;
-        if (!on) v.pause();
-        else if (v.hasAttribute('data-inview')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      });
-    });
-  });
 
   /* ---- keep the channel tag (?s=story etc.) on links to the other shop pages ---- */
   try {
@@ -140,7 +187,9 @@
     var fit = function () {
       markIn.style.fontSize = '100px';
       var cs = getComputedStyle(mark), room = mark.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      markIn.style.fontSize = (100 * room / markIn.getBoundingClientRect().width).toFixed(2) + 'px';
+      /* negative tracking also trails the last letter, so the ink runs past the box by that much: add it back */
+      var ink = markIn.getBoundingClientRect().width - Math.min(0, parseFloat(getComputedStyle(markIn).letterSpacing) || 0);
+      markIn.style.fontSize = (100 * room / ink).toFixed(2) + 'px';
     };
     fit(); addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
@@ -150,10 +199,10 @@
   var more = document.getElementById('moreReviews');
   if (more) more.addEventListener('click', function () {
     document.querySelectorAll('.rv[hidden]').forEach(function (q) { q.hidden = false; });
-    (more.closest('.reviews__more') || more).remove();
+    (more.closest('.rvs__more') || more).remove();
   });
 
-  /* ---- floating buy bar: on once the hero video has scrolled past (it never sits on the video), off again at the closing buy button ---- */
+  /* ---- buy bar: on once the hero has scrolled past (it never sits on the video), off again at the closing buy box ---- */
   var bar = document.getElementById('bar'), heroA = document.querySelector('.hero__media') || document.getElementById('heroActions'), finA = document.getElementById('finalActions');
   if (bar && heroA && finA && 'IntersectionObserver' in window) {
     var heroIn = true, finIn = false;
@@ -162,7 +211,6 @@
       bar.classList.toggle('show', on); bar.setAttribute('aria-hidden', String(!on));
       bar.querySelector('a').tabIndex = on ? 0 : -1;
     };
-    // the hero counts as 'in' until its video has scrolled off the top
     new IntersectionObserver(function (es) { heroIn = es[0].isIntersecting || es[0].boundingClientRect.top > 0; set(); }).observe(heroA);
     new IntersectionObserver(function (es) { finIn = es[0].isIntersecting; set(); }).observe(finA);
   }
@@ -193,18 +241,19 @@
     });
   } catch (e) {}
 
-  /* ---- Polar checkout in a modal ---- */
+  /* ---- Polar checkout in a modal (square, like the rest) ---- */
   var modal, box, frameEl, spinner;
   function build() {
     modal = document.createElement('div');
     modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;align-items:center;justify-content:center;opacity:0;transition:opacity .25s ease;';
     box = document.createElement('div');
-    box.style.cssText = 'position:relative;width:92%;max-width:480px;height:85vh;background:#141414;border-radius:18px;overflow:hidden;';
+    box.style.cssText = 'position:relative;width:92%;max-width:480px;height:85vh;background:#141414;border:1px solid rgba(242,241,237,.14);overflow:hidden;';
     var close = document.createElement('button');
-    close.textContent = '✕'; close.setAttribute('aria-label', 'Close checkout');
-    close.style.cssText = 'position:absolute;top:12px;right:12px;background:rgba(127,127,127,.25);border:none;color:#F2F1ED;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;z-index:10;';
+    close.setAttribute('aria-label', 'Close checkout');
+    close.innerHTML = '<svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l10 10M14 4 4 14"/></svg>';
+    close.style.cssText = 'position:absolute;top:8px;right:8px;display:grid;place-items:center;width:36px;height:36px;padding:0;background:#0C0C0C;border:1px solid rgba(242,241,237,.14);border-radius:0;color:#F2F1ED;cursor:pointer;z-index:10;';
     spinner = document.createElement('div');
-    spinner.style.cssText = 'position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:3px solid rgba(242,241,237,.17);border-top-color:#F2F1ED;border-radius:50%;animation:amspin .7s linear infinite;z-index:5;';
+    spinner.style.cssText = 'position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border:1px solid rgba(242,241,237,.17);border-top-color:#F2F1ED;border-radius:50%;animation:amspin .7s linear infinite;z-index:5;';
     var st = document.createElement('style'); st.textContent = '@keyframes amspin{to{transform:rotate(360deg)}}'; document.head.appendChild(st);
     frameEl = document.createElement('iframe'); frameEl.allow = 'payment *'; frameEl.title = 'Checkout';
     frameEl.style.cssText = 'width:100%;height:100%;border:none;position:relative;z-index:6;';

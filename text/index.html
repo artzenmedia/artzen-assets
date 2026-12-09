@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0C0C0C">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Pro-level text animations for Premiere Pro. One pack, drag and drop.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
@@ -18,9 +19,11 @@
   <meta name="twitter:description" content="Pro-level text animations for Premiere Pro. One pack, drag and drop.">
   <meta name="twitter:image" content="https://shop.artzenmedia.com/assets/og-text.jpg">
   <title>Creator Text Animations - Artzen Media</title>
-  <link rel="stylesheet" href="/assets/am-shop.css?v=14">
+  <link rel="stylesheet" href="/assets/am-shop.css?v=20">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <!-- Inter Tight backs up Helvetica; the five hand fonts are the "Text" animation in the title (one per letter) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Caveat:wght@700&family=Indie+Flower&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Shadows+Into+Light&display=swap">
   <!-- Meta Pixel -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -56,326 +59,341 @@
 </head>
 <body>
 
-<div class="ruler" aria-hidden="true"><div class="ruler__track"><div class="ruler__head"><svg viewBox="0 0 11 11" preserveAspectRatio="none"><path fill="#0099FE" d="M0 0H11V5.5L6 9.2V11H5V9.2L0 5.5Z"/></svg></div></div></div>
-
+<!-- Header (the Arthouse bar): name + timecode left, the shop centred, Home right; the ruler under it is the page's timeline -->
 <header class="top">
-  <!-- Home pill: back to artzenmedia.com (same as guides.artzenmedia.com) -->
-  <a class="am-home" href="https://artzenmedia.com" aria-label="Back to artzenmedia.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Home</a>
-  <nav class="nav" aria-label="Shop">
-    <a href="/text/" aria-current="page">Text</a>
-    <a href="/sfx/">SFX</a>
-    <a href="/bundle/">Bundle</a>
-  </nav>
+  <div class="top__bar">
+    <div class="top__left">
+      <a class="top__logo" href="https://artzenmedia.com" aria-label="Artzen Media home">Artzen Media</a>
+      <span class="tc-read" aria-hidden="true">00:00:00:00</span>
+    </div>
+    <nav class="nav" aria-label="Shop">
+      <a href="/text/" aria-current="page">Text</a>
+      <a href="/sfx/">SFX</a>
+      <a href="/bundle/">Bundle</a>
+    </nav>
+    <div class="top__right">
+      <a class="home" href="https://artzenmedia.com" aria-label="Back to artzenmedia.com"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 8 9 2.5 15.5 8v7.5h-4.3v-4.6H6.8v4.6H2.5Z"/></svg><span>Home</span></a>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"><div class="ruler__track"><div class="ruler__head"><svg viewBox="0 0 520 1300"><path fill="#0099FE" d="M0 0H520V286L280 493V1300H240V493L0 286Z"/></svg></div></div></div>
 </header>
 
 <main>
-  <!-- HERO (Huella): the pack video fills the first screen, darkened to deep black, and the words sit on it.
-       Landscape screens: wide cut, labels on top, the title and the buy row at the bottom.
-       Portrait screens (phones): vertical cut, the words on top, the video's own payoff left clear at the bottom. -->
+  <!-- HERO: the pack video fills the first screen under a black scrim (never blurred or masked), the words sit on it.
+       Wide screens: the wide cut, title and buy row at the bottom. Upright screens: the vertical cut, the words on top,
+       the video's own payoff left clear underneath. -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media">
-      <video class="hero__v hero__v--wide" data-autoplay muted loop playsinline preload="none" poster="/assets/posters/hero-cover.jpg" width="1920" height="1080" aria-label="The pack in Premiere Pro">
+    <div class="hero__media" aria-hidden="true">
+      <video class="hero__v hero__v--wide" data-autoplay muted loop playsinline preload="none" poster="/assets/posters/hero-cover.jpg" width="1920" height="1080">
         <source src="/assets/hero-cover.webm" type="video/webm">
       </video>
-      <video class="hero__v hero__v--tall" data-autoplay muted loop playsinline preload="none" poster="/assets/posters/hero-cover-mobile.jpg" width="1080" height="1920" aria-label="The pack in Premiere Pro">
+      <video class="hero__v hero__v--tall" data-autoplay muted loop playsinline preload="none" poster="/assets/posters/hero-cover-mobile.jpg" width="1080" height="1920">
         <source src="/assets/hero-cover-mobile.webm" type="video/webm">
       </video>
     </div>
-
     <div class="wrap hero__in">
-      <div class="hero__labels">
-        <span class="hero__brand">Artzen Media</span>
-        <span class="hero__new"><span class="hero__tag">New</span>Light sweep, gradient and texture</span>
-      </div>
-
-      <div class="hero__foot">
-        <h1 id="hero-title">Creator Text Animations</h1>
-        <div class="hero__row">
-          <p class="hero__hosts"><img class="host" src="/assets/hosts/pr.png" alt="" width="22" height="22"><span>Premiere Pro 2019+<br>Mac and Windows</span></p>
-          <p class="hero__sub"><b>Animated text. Zero keyframes.</b> Drop it on your timeline and pick how the text comes in and how it leaves.</p>
-          <div class="glass glass--live hero__buy" id="heroActions">
-            <p class="hero__price"><b>$47</b><s>$60</s><span class="badge">Save $13</span></p>
-            <a data-cta="hero" data-product="Creator Text Animations Pack" data-product-id="text-animations" data-value="47" id="heroBuy" class="btn btn--light" href="https://buy.polar.sh/polar_cl_AhadUPAdE3QPgjZdzswMJQKcmGugh8lGyGlMV2m4MAp">Buy now</a>
-          </div>
+      <p class="meta hero__status">New &middot; Light sweep, gradient and texture</p>
+      <h1 id="hero-title" class="hero__title"><span class="hero__l1">Creator <span class="fx" id="heroFx">Text</span></span><span class="hero__l2">Animations</span></h1>
+      <div class="hero__row">
+        <div class="apps"><img class="host" src="/assets/hosts/pr.png" alt="" width="20" height="20">Premiere Pro 2019+ &middot; Mac and Windows</div>
+        <p>41 animations. Endless creative combinations. Drop one on your timeline and pick how the text comes in and how it leaves.</p>
+        <div class="hero__buy" id="heroActions">
+          <p class="hero__price"><b>$47</b><s>$60</s><span class="meta">Save $13</span></p>
+          <a data-cta="hero" data-product="Creator Text Animations Pack" data-product-id="text-animations" data-value="47" id="heroBuy" class="btn btn--light" href="https://buy.polar.sh/polar_cl_AhadUPAdE3QPgjZdzswMJQKcmGugh8lGyGlMV2m4MAp">Buy now</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- THE PACK IN NUMBERS -->
-  <section class="wrap stats" aria-label="The pack in numbers">
-    <div><b>41</b><span>animations</span></div>
-    <div><b>1,681</b><span>in and out combinations</span></div>
-    <div><b>52</b><span>controls</span></div>
-  </section>
+  <!-- THE PACK IN NUMBERS (the live trust bar) -->
+  <section class="wrap" aria-label="The pack in numbers"><div class="nums">
+    <div><b>41</b><span class="meta">Animations</span></div>
+    <div><b>700+</b><span class="meta">Editors</span></div>
+    <div><b>1,681</b><span class="meta">Combinations</span></div>
+    <div><b>Lifetime</b><span class="meta">Access</span></div>
+  </div></section>
 
-  <!-- WATCH (YouTube facade: nothing from YouTube loads until the click; youtube-nocookie.com) -->
+  <!-- WATCH IT WORK (YouTube facade: nothing from YouTube loads until the click; youtube-nocookie.com) -->
   <section class="section" id="watch" aria-labelledby="watch-title">
     <div class="wrap">
-      <div class="head"><h2 id="watch-title">Watch it work.</h2></div>
-      <div class="vsl rim" id="vslFrame" data-yt="vFC6-0ikGV0" data-title="Creator Text Animations" role="button" tabindex="0" aria-label="Play the video">
+      <div class="section__head">
+        <div><p class="meta kicker">Watch it work</p><h2 id="watch-title">See it in action.</h2></div>
+      </div>
+      <div class="vsl" id="vslFrame" data-yt="vFC6-0ikGV0" data-title="Creator Text Animations" role="button" tabindex="0" aria-label="Play the video">
         <img class="vsl__poster" id="vslPoster" src="/assets/posters/text-vsl.jpg" alt="" aria-hidden="true" loading="lazy">
-        <button class="vsl__play" id="vslPlay" type="button" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></button>
+        <span class="vsl__play" id="vslPlay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.5 6Z" fill="currentColor"/></svg>Play the video</span>
       </div>
     </div>
   </section>
 
-  <!-- WHY (statement card) -->
-  <section class="section" aria-labelledby="why-title">
+  <!-- WHY: the live features copy, the included list as ruled rows -->
+  <section class="section section--line" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="glass statement">
+      <div class="section__head">
         <h2 id="why-title">People read your videos before they watch them.</h2>
         <p class="lede">So make the text count.</p>
-        <p class="sign">Made by an editor who got sick of wasting hours on text</p>
+      </div>
+      <div class="why">
+        <div class="why__copy">
+          <p>I know you're tired of Premiere's built-in text animations. They're limited, overused, and after a while every edit starts to look the same. So I built 41 hand-crafted, fully customizable animations that drop straight onto your timeline. No keyframing, no plugins, no After Effects.</p>
+          <p>Pick how the text comes in and how it leaves, independently. 41 entrances, 41 exits, <b>1,681 combinations</b> before you touch a single slider.</p>
+          <p class="why__sign">Made by an editor who got sick of wasting hours on text.</p>
+        </div>
+        <div class="incl">
+          <h3>What's included</h3>
+          <ul>
+            <li>41 animations <small>&middot; drag and drop .MOGRT</small></li>
+            <li>Premiere Pro 2019+ <small>&middot; fully compatible</small></li>
+            <li>Instant download <small>&middot; yours immediately</small></li>
+            <li>Commercial use <small>&middot; use it on client work</small></li>
+            <li>Lifetime access <small>&middot; free updates forever</small></li>
+            <li>Free bonuses <small>&middot; call-outs</small></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- INSIDE THE PANEL: replica of the Properties panel -->
-  <section class="section" aria-labelledby="panel-title">
+  <!-- INSIDE THE PANEL: the live replica of the Properties panel (52 controls, 11 sections) -->
+  <section class="section section--line" aria-labelledby="panel-title">
     <div class="wrap">
-      <div class="head"><span class="label label--muted">Inside the panel</span><h2 id="panel-title">Every look is a slider or a dropdown.</h2><p>It all sits in Premiere's Properties panel. No plugins, no After Effects.</p></div>
-      <div class="panel">
-        <div class="panel__view">
-          <div class="egp rim">
-          <div class="egp-bar">
-          <span class="egp-bar__t">Properties</span>
-          <img class="host" src="/assets/hosts/pr.png" alt="Premiere Pro" width="16" height="16">
-          </div>
-          <div class="egp-body">
+      <div class="section__head">
+        <div><p class="meta kicker">Inside the panel</p><h2 id="panel-title">One panel. 52 controls. No keyframes.</h2></div>
+        <p>Every look is built into the same template. <b>52 controls across 11 sections</b>, and every one of them is a slider or a dropdown. Gradients, animated light sweep, film grain and rough edges are all in there, so there is nothing to stack and nothing third-party to buy.</p>
+      </div>
+      <div class="panelsec">
+        <div class="panelsec__view">
+          <div class="egp">
+      <div class="egp-bar">
+        <span class="egp-bar__t">Properties</span>
+        <img class="host" src="/assets/hosts/pr.png" alt="Premiere Pro" width="16" height="16">
+      </div>
+        <div class="egp-body">
           <div class="egp-row"><span class="egp-lab">Your Text</span><span class="egp-field egp-field--text">Artzen Media</span></div>
           <div class="egp-row"><span class="egp-lab">Text Scale</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:62%"></span><span class="egp-knob" style="left:62%"></span></span><span class="egp-val">100</span></span></div>
           <div class="egp-row"><span class="egp-lab">Text Position</span><span class="egp-field">960 · 540</span></div>
           <div class="egp-row"><span class="egp-lab">Color</span><span class="egp-field egp-field--col"><i style="background:#FFFFFF"></i>#FFFFFF</span></div>
           <div class="egp-row"><span class="egp-lab">Start Animation</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Fade</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>None</li><li class="is-sel">Fade</li><li>Slide</li><li>Typewriter</li><li>3D Rotate</li><li>Scale</li><li>Ink Bleed</li><li>Flicker</li><li>Hacked</li><li>Blur</li><li>Grow Rotate</li><li>Tracking</li><li>Skew</li><li>Bounce</li><li>Wave</li><li>Elastic</li><li>Swing</li><li>Fold</li><li>Spin</li><li>Squeeze</li><li>Jitter</li><li>Converge</li><li>Smear</li><li>Snap</li><li>Roll</li><li>Outline</li><li>Wipe</li><li>Ghost</li><li>Cascade</li><li>Fly In</li><li>Orbit</li><li>Scatter</li><li>Dissolve</li><li>Ripple</li><li>Glitch</li><li>Zoom Blur</li><li>Baseline</li><li>Zigzag</li><li>Squash</li><li>Blinds</li><li>Unstack</li><li>Drift</li></ul></span></div>
           <div class="egp-row"><span class="egp-lab">End Animation</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Glitch</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>None</li><li>Fade</li><li>Slide</li><li>Typewriter</li><li>3D Rotate</li><li>Scale</li><li>Ink Bleed</li><li>Flicker</li><li>Hacked</li><li>Blur</li><li>Grow Rotate</li><li>Tracking</li><li>Skew</li><li>Bounce</li><li>Wave</li><li>Elastic</li><li>Swing</li><li>Fold</li><li>Spin</li><li>Squeeze</li><li>Jitter</li><li>Converge</li><li>Smear</li><li>Snap</li><li>Roll</li><li>Outline</li><li>Wipe</li><li>Ghost</li><li>Cascade</li><li>Fly In</li><li>Orbit</li><li>Scatter</li><li>Dissolve</li><li>Ripple</li><li class="is-sel">Glitch</li><li>Zoom Blur</li><li>Baseline</li><li>Zigzag</li><li>Squash</li><li>Blinds</li><li>Unstack</li><li>Drift</li></ul></span></div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Animation Controls</span><span class="egp-count">6</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Start Speed</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Normal</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Fast</li><li class="is-sel">Normal</li><li>Slow</li></ul></span></div>
-          <div class="egp-row"><span class="egp-lab">End Speed</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Normal</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Fast</li><li class="is-sel">Normal</li><li>Slow</li></ul></span></div>
-          <div class="egp-row"><span class="egp-lab">Animate By</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Character</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Line</li><li>Word</li><li>Characters</li><li>Random</li></ul></span></div>
-          <div class="egp-row"><span class="egp-lab">Enter From</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Up</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li class="is-sel">Up</li><li>Down</li><li>Left</li><li>Right</li></ul></span></div>
-          <div class="egp-row"><span class="egp-lab">Reveal Order</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Forward</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li class="is-sel">Forward</li><li>Reverse</li></ul></span></div>
-          <div class="egp-row"><span class="egp-lab">Frame Rate Look</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">60fps smooth</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Smooth (60FPS)</li><li>Middle (24FPS)</li><li>Laggy (12FPS)</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">Start Speed</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Normal</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Fast</li><li class="is-sel">Normal</li><li>Slow</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">End Speed</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Normal</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Fast</li><li class="is-sel">Normal</li><li>Slow</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">Animate By</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Character</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Line</li><li>Word</li><li>Characters</li><li>Random</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">Enter From</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Up</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li class="is-sel">Up</li><li>Down</li><li>Left</li><li>Right</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">Reveal Order</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Forward</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li class="is-sel">Forward</li><li>Reverse</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">Frame Rate Look</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">60fps smooth</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Smooth (60FPS)</li><li>Middle (24FPS)</li><li>Laggy (12FPS)</li></ul></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Finetune Animation</span><span class="egp-count">2</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Travel Distance</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:55%"></span><span class="egp-knob" style="left:55%"></span></span><span class="egp-val">240</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Stagger</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:22%"></span><span class="egp-knob" style="left:22%"></span></span><span class="egp-val">0.04</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Travel Distance</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:55%"></span><span class="egp-knob" style="left:55%"></span></span><span class="egp-val">240</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Stagger</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:22%"></span><span class="egp-knob" style="left:22%"></span></span><span class="egp-val">0.04</span></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Text Spacing</span><span class="egp-count">4</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Letter Tracking</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Word Spacing</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Line Leading</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Text Alignment</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Center</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Left</li><li class="is-sel">Center</li><li>Right</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">Letter Tracking</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Word Spacing</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Line Leading</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Text Alignment</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Center</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li>Left</li><li class="is-sel">Center</li><li>Right</li></ul></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Wiggle</span><span class="egp-count">6</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Character Wiggle On</span><span class="egp-check is-on"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-          <div class="egp-row"><span class="egp-lab">Character Wiggle Amount</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:30%"></span><span class="egp-knob" style="left:30%"></span></span><span class="egp-val">12</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Character Wiggle Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:40%"></span><span class="egp-knob" style="left:40%"></span></span><span class="egp-val">2.0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Text Wiggle On</span><span class="egp-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-          <div class="egp-row"><span class="egp-lab">Text Wiggle Amount</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Text Wiggle Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:25%"></span><span class="egp-knob" style="left:25%"></span></span><span class="egp-val">1.0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Character Wiggle On</span><span class="egp-check is-on"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+            <div class="egp-row"><span class="egp-lab">Character Wiggle Amount</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:30%"></span><span class="egp-knob" style="left:30%"></span></span><span class="egp-val">12</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Character Wiggle Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:40%"></span><span class="egp-knob" style="left:40%"></span></span><span class="egp-val">2.0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Text Wiggle On</span><span class="egp-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+            <div class="egp-row"><span class="egp-lab">Text Wiggle Amount</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Text Wiggle Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:25%"></span><span class="egp-knob" style="left:25%"></span></span><span class="egp-val">1.0</span></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Drop Shadow</span><span class="egp-count">5</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Shadow Color</span><span class="egp-field egp-field--col"><i style="background:#000000"></i>#000000</span></div>
-          <div class="egp-row"><span class="egp-lab">Shadow Opacity</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:55%"></span><span class="egp-knob" style="left:55%"></span></span><span class="egp-val">55</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Shadow Softness</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:28%"></span><span class="egp-knob" style="left:28%"></span></span><span class="egp-val">14</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Shadow Distance</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:16%"></span><span class="egp-knob" style="left:16%"></span></span><span class="egp-val">8</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Shadow Angle</span><span class="egp-field">135°</span></div>
+            <div class="egp-row"><span class="egp-lab">Shadow Color</span><span class="egp-field egp-field--col"><i style="background:#000000"></i>#000000</span></div>
+            <div class="egp-row"><span class="egp-lab">Shadow Opacity</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:55%"></span><span class="egp-knob" style="left:55%"></span></span><span class="egp-val">55</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Shadow Softness</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:28%"></span><span class="egp-knob" style="left:28%"></span></span><span class="egp-val">14</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Shadow Distance</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:16%"></span><span class="egp-knob" style="left:16%"></span></span><span class="egp-val">8</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Shadow Angle</span><span class="egp-field">135°</span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Curve</span><span class="egp-count">3</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Curve Style</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Arc</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li class="is-sel">Arc</li><li>Bulge</li><li>Arch</li></ul></span></div>
-          <div class="egp-row"><span class="egp-lab">Text Curve</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Curve Offset Y</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Curve Style</span><span class="egp-drop"><button class="egp-field egp-field--drop" type="button" aria-expanded="false"><span class="egp-cur">Arc</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button><ul class="egp-menu" role="listbox"><li class="is-sel">Arc</li><li>Bulge</li><li>Arch</li></ul></span></div>
+            <div class="egp-row"><span class="egp-lab">Text Curve</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Curve Offset Y</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">0</span></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Stroke</span><span class="egp-count">3</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Stroke Width</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Text Opacity</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:100%"></span><span class="egp-knob" style="left:100%"></span></span><span class="egp-val">100</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Stroke Color</span><span class="egp-field egp-field--col"><i style="background:#5BD3FE"></i>#5BD3FE</span></div>
+            <div class="egp-row"><span class="egp-lab">Stroke Width</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Text Opacity</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:100%"></span><span class="egp-knob" style="left:100%"></span></span><span class="egp-val">100</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Stroke Color</span><span class="egp-field egp-field--col"><i style="background:#5BD3FE"></i>#5BD3FE</span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Blur &amp; Glow</span><span class="egp-count">3</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Blur</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Glow Radius</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Glow Intensity</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Blur</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Glow Radius</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Glow Intensity</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Light Sweep</span><span class="egp-new">New</span><span class="egp-count">5</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Shine Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:30%"></span><span class="egp-knob" style="left:30%"></span></span><span class="egp-val">1.0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Shine</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Shine Softness</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:20%"></span><span class="egp-knob" style="left:20%"></span></span><span class="egp-val">20</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Shine Angle</span><span class="egp-field">45°</span></div>
-          <div class="egp-row"><span class="egp-lab">Shine Width</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:30%"></span><span class="egp-knob" style="left:30%"></span></span><span class="egp-val">30</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Shine Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:30%"></span><span class="egp-knob" style="left:30%"></span></span><span class="egp-val">1.0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Shine</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Shine Softness</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:20%"></span><span class="egp-knob" style="left:20%"></span></span><span class="egp-val">20</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Shine Angle</span><span class="egp-field">45°</span></div>
+            <div class="egp-row"><span class="egp-lab">Shine Width</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:30%"></span><span class="egp-knob" style="left:30%"></span></span><span class="egp-val">30</span></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Gradient</span><span class="egp-new">New</span><span class="egp-count">5</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Gradient On</span><span class="egp-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-          <div class="egp-row"><span class="egp-lab">Gradient Color 1</span><span class="egp-field egp-field--col"><i style="background:#5BD3FE"></i>#5BD3FE</span></div>
-          <div class="egp-row"><span class="egp-lab">Gradient Color 2</span><span class="egp-field egp-field--col"><i style="background:#FFEA00"></i>#FFEA00</span></div>
-          <div class="egp-row"><span class="egp-lab">Gradient Angle</span><span class="egp-field">90°</span></div>
-          <div class="egp-row"><span class="egp-lab">Gradient Motion Rate</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Gradient On</span><span class="egp-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+            <div class="egp-row"><span class="egp-lab">Gradient Color 1</span><span class="egp-field egp-field--col"><i style="background:#5BD3FE"></i>#5BD3FE</span></div>
+            <div class="egp-row"><span class="egp-lab">Gradient Color 2</span><span class="egp-field egp-field--col"><i style="background:#FFEA00"></i>#FFEA00</span></div>
+            <div class="egp-row"><span class="egp-lab">Gradient Angle</span><span class="egp-field">90°</span></div>
+            <div class="egp-row"><span class="egp-lab">Gradient Motion Rate</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
           </div>
-          </div>
-          <div class="egp-sec">
+        </div>
+        <div class="egp-sec">
           <button class="egp-head" type="button" aria-expanded="false"><svg class="egp-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="egp-name">Texture</span><span class="egp-new">New</span><span class="egp-count">4</span></button>
           <div class="egp-body egp-body--fold">
-          <div class="egp-row"><span class="egp-lab">Grain</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Edge Roughness</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Roughness Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:25%"></span><span class="egp-knob" style="left:25%"></span></span><span class="egp-val">1.0</span></span></div>
-          <div class="egp-row"><span class="egp-lab">Roughness Scale</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">100</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Grain</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Edge Roughness</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:0%"></span><span class="egp-knob" style="left:0%"></span></span><span class="egp-val">0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Roughness Speed</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:25%"></span><span class="egp-knob" style="left:25%"></span></span><span class="egp-val">1.0</span></span></div>
+            <div class="egp-row"><span class="egp-lab">Roughness Scale</span><span class="egp-slider"><span class="egp-track"><span class="egp-fill" style="width:50%"></span><span class="egp-knob" style="left:50%"></span></span><span class="egp-val">100</span></span></div>
           </div>
-          </div>
-          </div>
-          <p class="panel__hint">Open a section, then open a dropdown. All 41 are in there.</p>
         </div>
-        <ul class="feats">
-          <li><b>Any length</b><span>Stretch the clip and the in and out keep their timing.</span></li>
-          <li><b>One font for all of them</b><span>Pick a font from the free list and every animation updates at once.</span></li>
-        </ul>
+    </div>
+          <p class="fine panelsec__hint">Open a section, then open a dropdown. All 41 are in there.</p>
+        </div>
+        <dl class="steps">
+          <div><dt>Any length</dt><dd>Drag it to any length. The in and out hold their timing, the middle stretches to fit.</dd></div>
+          <div><dt>Free font list</dt><dd>A list of free fonts that pair well with the pack, with links to grab them. Whichever one you pick applies to all 41 animations at once.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- REVIEWS -->
-  <section class="section" aria-labelledby="reviews-title">
+  <!-- REVIEWS: the 17 live reviews as a ruled table, 6 up front -->
+  <section class="section section--line" id="reviews" aria-labelledby="reviews-title">
     <div class="wrap">
-      <div class="rpanel">
-      <div class="rpanel__head">
-        <div><span class="label label--muted">Reviews</span><h2 id="reviews-title" class="rpanel__big"><b>700+</b><span>editors use it.</span></h2></div>
-        <button class="btn btn--line btn--sm" id="moreReviews" type="button">Show all 17 reviews</button>
+      <div class="section__head">
+        <div><p class="meta kicker">What creators say</p><h2 id="reviews-title">Trusted by 700+ editors worldwide.</h2></div>
+        <p>Real reviews from real creators.</p>
       </div>
       <div class="rvs">
-          <figure class="glass rv"><p>&ldquo;A game changer, saving me hours of back-and-forth with After Effects and allowing me to deliver high-quality edits just as quickly. This new version seems even better than the first.&rdquo;</p><figcaption><img src="/assets/reviews/federico.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Federico</b><i>@marzustudio</i></span></figcaption></figure>
-          <figure class="glass rv"><p>&ldquo;Can't believe I found this while doomscrolling on IG. All of my favorite text effects in 1 pack, easy to follow, and free updates for life.&rdquo;</p><figcaption><img src="/assets/reviews/mickey.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Mickey</b><i>@itchyeyephotos</i></span></figcaption></figure>
-          <figure class="glass rv"><p>&ldquo;The variety and ease of use is top tier. You get so much from this pack - it's 10x'd my workflow and made editing fun again.&rdquo;</p><figcaption><img src="/assets/reviews/christopher.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Christopher</b><i>@chrissjeske</i></span></figcaption></figure>
-          <figure class="glass rv"><p>&ldquo;Super easy to use and really helps add that extra touch to make my videos that much better. 10/10 recommend to any creative.&rdquo;</p><figcaption><img src="/assets/reviews/3kingkeen.jpg" alt="" width="28" height="28" loading="lazy"><span><b>3KINGKEEN</b><i>@3kingkeen</i></span></figcaption></figure>
-          <figure class="glass rv"><p>&ldquo;Easy to use, full of text animations, and it definitely elevated my captions game. Highly recommend for anyone who wants a better workflow.&rdquo;</p><figcaption><img src="/assets/reviews/swtos.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Swtos</b><i>@soter.pap</i></span></figcaption></figure>
-          <figure class="glass rv"><p>&ldquo;Makes editing so much quicker and elevates my video quality by a ton. Highly recommend, 10/10 product.&rdquo;</p><figcaption><img src="/assets/reviews/hugo.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Hugo</b><i>@hugolminetti</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Having all the text effects inside Premiere Pro makes editing so much less stressful. Love it.&rdquo;</p><figcaption><img src="/assets/reviews/blake.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Blake</b><i>@blakejstaff</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Love having everything in one place. Hard to find tools that actually work, but this pack delivers.&rdquo;</p><figcaption><img src="/assets/reviews/patrik.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Patrik</b><i>@patriksoldan</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;This pack has been my go-to lately. Been using it for over 50% of my text edits.&rdquo;</p><figcaption><img src="/assets/reviews/coachdon.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Coach Don</b><i>@coachdonmrremote</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Been wanting this for so long - finally got it and it's amazing. Well done on creating this.&rdquo;</p><figcaption><img src="/assets/reviews/randall.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Randall</b><i>@iamrandallyutatco</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;The animation pack is SOLID. Already using it across my content.&rdquo;</p><figcaption><img src="/assets/reviews/steproc.jpg" alt="" width="28" height="28" loading="lazy"><span><b>StepRoc PLUS</b><i>@steprocplus</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Been using it and it's killer. Does exactly what it says.&rdquo;</p><figcaption><img src="/assets/reviews/alexei.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Alexei</b><i>@alexeidelacuesta</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Amazing text animation pack. Appreciate you putting this together.&rdquo;</p><figcaption><img src="/assets/reviews/kalo.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Kalo</b><i>@kalokachar</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Bought literally everything. Absolutely worth it.&rdquo;</p><figcaption><img src="/assets/reviews/garden.jpg" alt="" width="28" height="28" loading="lazy"><span><b>From the Garden</b><i>@directedbygarden</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Just got it and love it. Exactly what I was looking for.&rdquo;</p><figcaption><img src="/assets/reviews/josiah.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Josiah</b><i>@josiah_lebante</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;The text animation pack has been very helpful. Really glad I picked it up.&rdquo;</p><figcaption><img src="/assets/reviews/lourdes.jpg" alt="" width="28" height="28" loading="lazy"><span><b>Lourdes</b><i>@iapulse</i></span></figcaption></figure>
-          <figure class="glass rv" hidden><p>&ldquo;Dude, these are awesome. Thank you so much.&rdquo;</p><figcaption><span class="ava" aria-hidden="true">F</span><span><b>fljay23</b><i>@fljay23</i></span></figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;A game changer, saving me hours of back-and-forth with After Effects and allowing me to deliver high-quality edits just as quickly. This new version seems even better than the first.&rdquo;</blockquote><figcaption><img src="/assets/reviews/federico.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Federico</b><i>@marzustudio</i></span></figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;Can't believe I found this while doomscrolling on IG. All of my favorite text effects in 1 pack, easy to follow, and free updates for life.&rdquo;</blockquote><figcaption><img src="/assets/reviews/mickey.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Mickey</b><i>@itchyeyephotos</i></span></figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;The variety and ease of use is top tier. You get so much from this pack - it's 10x'd my workflow and made editing fun again.&rdquo;</blockquote><figcaption><img src="/assets/reviews/christopher.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Christopher</b><i>@chrissjeske</i></span></figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;Super easy to use and really helps add that extra touch to make my videos that much better. 10/10 recommend to any creative.&rdquo;</blockquote><figcaption><img src="/assets/reviews/3kingkeen.jpg" alt="" width="32" height="32" loading="lazy"><span><b>3KINGKEEN</b><i>@3kingkeen</i></span></figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;Easy to use, full of text animations, and it definitely elevated my captions game. Highly recommend for anyone who wants a better workflow.&rdquo;</blockquote><figcaption><img src="/assets/reviews/swtos.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Swtos</b><i>@soter.pap</i></span></figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;Makes editing so much quicker and elevates my video quality by a ton. Highly recommend, 10/10 product.&rdquo;</blockquote><figcaption><img src="/assets/reviews/hugo.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Hugo</b><i>@hugolminetti</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Having all the text effects inside Premiere Pro makes editing so much less stressful. Love it.&rdquo;</blockquote><figcaption><img src="/assets/reviews/blake.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Blake</b><i>@blakejstaff</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Love having everything in one place. Hard to find tools that actually work, but this pack delivers.&rdquo;</blockquote><figcaption><img src="/assets/reviews/patrik.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Patrik</b><i>@patriksoldan</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;This pack has been my go-to lately. Been using it for over 50% of my text edits.&rdquo;</blockquote><figcaption><img src="/assets/reviews/coachdon.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Coach Don</b><i>@coachdonmrremote</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Been wanting this for so long - finally got it and it's amazing. Well done on creating this.&rdquo;</blockquote><figcaption><img src="/assets/reviews/randall.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Randall</b><i>@iamrandallyutatco</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;The animation pack is SOLID. Already using it across my content.&rdquo;</blockquote><figcaption><img src="/assets/reviews/steproc.jpg" alt="" width="32" height="32" loading="lazy"><span><b>StepRoc PLUS</b><i>@steprocplus</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Been using it and it's killer. Does exactly what it says.&rdquo;</blockquote><figcaption><img src="/assets/reviews/alexei.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Alexei</b><i>@alexeidelacuesta</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Amazing text animation pack. Appreciate you putting this together.&rdquo;</blockquote><figcaption><img src="/assets/reviews/kalo.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Kalo</b><i>@kalokachar</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Bought literally everything. Absolutely worth it.&rdquo;</blockquote><figcaption><img src="/assets/reviews/garden.jpg" alt="" width="32" height="32" loading="lazy"><span><b>From the Garden</b><i>@directedbygarden</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Just got it and love it. Exactly what I was looking for.&rdquo;</blockquote><figcaption><img src="/assets/reviews/josiah.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Josiah</b><i>@josiah_lebante</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;The text animation pack has been very helpful. Really glad I picked it up.&rdquo;</blockquote><figcaption><img src="/assets/reviews/lourdes.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Lourdes</b><i>@iapulse</i></span></figcaption></figure>
+        <figure class="rv" hidden><blockquote>&ldquo;Dude, these are awesome. Thank you so much.&rdquo;</blockquote><figcaption><span class="ava" aria-hidden="true">F</span><span><b>fljay23</b><i>@fljay23</i></span></figcaption></figure>
       </div>
-      </div>
+      <div class="rvs__more"><button class="link" id="moreReviews" type="button">Show all 17 reviews</button></div>
     </div>
   </section>
 
-  <!-- THE BUNDLE (upsell): one glass card over the SFX cover, blurred -->
-  <section class="section" aria-labelledby="kit-title">
+  <!-- THE BUNDLE (upsell) -->
+  <section class="section section--line" aria-labelledby="kit-title">
     <div class="wrap">
-      <div class="glass glass--footage glass--live kit" style="--glass-img: url(/assets/glass/sfx.jpg)">
-        <div class="kit__top"><span class="label label--muted">Bundle</span><h2 id="kit-title">Text + SFX in one purchase.</h2></div>
-        <div class="kit__items">
-          <div class="kit__item">
-            <div class="clip"><video data-autoplay muted loop playsinline preload="none" poster="/assets/posters/bundle-text.jpg" width="720" height="406"><source src="/assets/bundle-text.webm" type="video/webm"></video></div>
-            <div><b>Creator Text Animations</b><span>The pack on this page</span></div>
-          </div>
-          <div class="kit__item">
-            <div class="clip"><video data-autoplay muted loop playsinline preload="none" poster="/assets/posters/hero-sfx.jpg" width="1280" height="720"><source src="/assets/hero-sfx.webm" type="video/webm"></video></div>
-            <div><b>Creator SFX Collection</b><span>155 hand-crafted sound effects</span></div>
-          </div>
-        </div>
-        <div class="kit__foot">
-          <div class="bigprice"><b>$73.60</b><s>$115</s><span class="badge">Save 36%</span></div>
-          <div class="actions">
-            <a class="btn btn--line" href="/sfx/">See the SFX</a>
-            <a data-cta="bundle" data-product="Text + SFX Bundle" data-product-id="text-sfx-bundle" data-value="73.60" class="btn btn--light" href="https://buy.polar.sh/polar_cl_Z2BF1STEmcIgn9vJ3JuNktHhITw71yAMGZrWC45Rzuk">Get the bundle</a>
-          </div>
-        </div>
+      <div class="section__head">
+        <div><p class="meta kicker">Save 36%</p><h2 id="kit-title">Get the full kit.</h2></div>
+        <p>Grab the Text Animations and the SFX Collection together and save $41.40. Everything you need to make your edits look and sound better.</p>
+      </div>
+      <div class="kit">
+        <figure class="kit__item">
+          <div class="kit__clip"><video data-autoplay muted loop playsinline preload="none" poster="/assets/posters/bundle-text.jpg" width="720" height="406"><source src="/assets/bundle-text.webm" type="video/webm"></video></div>
+          <figcaption>Text Animations <span class="meta">This pack</span></figcaption>
+        </figure>
+        <figure class="kit__item">
+          <div class="kit__clip"><video data-autoplay muted loop playsinline preload="none" poster="/assets/posters/hero-sfx.jpg" width="1280" height="720"><source src="/assets/hero-sfx.webm" type="video/webm"></video></div>
+          <figcaption>SFX Collection <a class="link" href="/sfx/">See the SFX</a></figcaption>
+        </figure>
+      </div>
+      <div class="price kit__price">
+        <p class="price__amt"><b>$73.60</b><s>$115</s><span class="meta">Save 36%</span></p>
+        <a data-cta="bundle" data-product="Text + SFX Bundle" data-product-id="text-sfx-bundle" data-value="73.60" class="btn btn--light" href="https://buy.polar.sh/polar_cl_Z2BF1STEmcIgn9vJ3JuNktHhITw71yAMGZrWC45Rzuk">Get the bundle</a>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section faq" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <h2 id="faq-title">Questions</h2>
-      <details open>
-        <summary>What do I need?<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p>Premiere Pro 2019 or newer, on Mac or Windows. No plugins, no After Effects.</p>
-      </details>
-      <details>
-        <summary>How do I get it?<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p>The download link lands in your email right after checkout.</p>
-      </details>
-      <details>
-        <summary>Can I use it in client work and monetized videos?<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p>Yes, in personal and commercial projects.</p>
-      </details>
-      <details>
-        <summary>What can I change?<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p>Font, size, colour, position, spacing, speed and direction, plus drop shadow, stroke, gradient, glow, blur, curve, light sweep, film grain and rough edges.</p>
-      </details>
-      <details>
-        <summary>Are updates free?<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p>Yes, for life. Every update goes to the email you bought with.</p>
-      </details>
-      <details>
-        <summary>Can I save my own looks?<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p>Yes. Build a look once in a sequence, then import that sequence into your next project. On Mac, Clip Deck does it in one click. The guide in your download covers both.</p>
-      </details>
-      <details>
-        <summary>Problem with your download?<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p>Email <a href="mailto:hello@artzenmedia.com">hello@artzenmedia.com</a>.</p>
-      </details>
+  <!-- FAQ (the live questions and answers) -->
+  <section class="section section--line" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div><p class="meta kicker">FAQ</p><h2 id="faq-title">Good to know.</h2></div>
+      <div>
+        <details open>
+          <summary>How do I receive future updates?</summary>
+          <p>After purchase, every future update is delivered free to your purchase email. No extra cost.</p>
+        </details>
+        <details>
+          <summary>How do I access the Pack after purchase?</summary>
+          <p>Once purchased, you'll get an instant download link in your email, no waiting required.</p>
+        </details>
+        <details>
+          <summary>Can I use these in monetized videos?</summary>
+          <p>Yes, all animations can be used in personal or commercial projects.</p>
+        </details>
+        <details>
+          <summary>Will this work with my editing software?</summary>
+          <p>Built specifically for Premiere Pro 2019 or newer. No plugins, no After Effects. Everything runs on stock Adobe effects.</p>
+        </details>
+        <details>
+          <summary>What can I customize?</summary>
+          <p>Everything. 52 controls across 11 sections, all inside Premiere's Properties panel. Font, size, colour, position, spacing, speed, direction, drop shadow, stroke, gradient, glow, blur, curve, light sweep, film grain and rough edges. No keyframing.</p>
+        </details>
+        <details>
+          <summary>Do I need any extra plugins?</summary>
+          <p>No, just Premiere Pro. Drag, drop, type. That's it. If you want to save your own looks as reusable presets, build them once in a sequence and import that sequence into your next project. Works on Windows and Mac. On Mac you can also use Clip Deck to do it in one click, though it isn't on Windows yet. The guide in your download covers both.</p>
+        </details>
+      </div>
     </div>
   </section>
 
-  <!-- FINAL CTA -->
-  <section class="final" aria-labelledby="final-title">
+  <!-- FINAL CTA: the line on the axis, the buy box beside it -->
+  <section class="close" aria-labelledby="final-title">
     <div class="wrap">
-      <h2 id="final-title">Make every word move.</h2>
-      <div class="glass glass--footage glass--live final__card" style="--glass-img: url(/assets/glass/text.jpg)">
-        <div class="price"><b>$47</b><small>USD</small><s>$60</s><span class="badge">Save $13</span></div>
-        <ul class="ticks">
-          <li><img class="host" src="/assets/hosts/pr.png" alt="" width="18" height="18">Premiere Pro 2019+ on Mac or Windows</li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4 7.4 12.6 14 5.6"/></svg>Commercial use</li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4 7.4 12.6 14 5.6"/></svg>Free updates for life</li>
-          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.4 7.4 12.6 14 5.6"/></svg>Bonus call-outs and a free font list</li>
-        </ul>
-        <div class="cta" id="finalActions">
+      <div>
+        <p class="meta kicker close__pr"><img class="host" src="/assets/hosts/pr.png" alt="" width="16" height="16">Premiere Pro only</p>
+        <h2 id="final-title">Buy now. Level up.</h2>
+        <p class="lede close__sub">Instant download, lifetime access and updates.</p>
+      </div>
+      <div class="close__buy">
+        <div class="price"><p class="price__amt"><b>$47</b><s>$60</s></p><span class="meta">Save $13</span></div>
+        <div class="close__cta" id="finalActions">
           <a data-cta="final" data-product="Creator Text Animations Pack" data-product-id="text-animations" data-value="47" id="finalBuy" class="btn btn--light btn--block" href="https://buy.polar.sh/polar_cl_AhadUPAdE3QPgjZdzswMJQKcmGugh8lGyGlMV2m4MAp">Buy now &middot; $47</a>
         </div>
-        <p class="secure"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="5.8" rx="1.2" fill="currentColor"/><path d="M3.8 5.2V3.8a2.2 2.2 0 0 1 4.4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Secure checkout &middot; Instant download by email</p>
+        <p class="fine">Any issue with your download, email <a href="mailto:hello@artzenmedia.com">hello@artzenmedia.com</a></p>
       </div>
     </div>
   </section>
 
-  <!-- Reel layout, parked. Bring it back lower down the page once there is
-       fresh footage of the new pack. Nothing here is deleted. -->
+  <!-- Reel layout, parked (as on the live page). Bring it back once there is fresh footage of the new pack. -->
   <template data-paused-reels>
     <!-- IMPACT (real IG reel embeds) -->
     <section class="impact">
@@ -425,10 +443,7 @@
       </div>
     </section>
   </template>
-
-  <!-- How-it-works carousel, parked: hiw-1..6 show the old Properties
-       panel, which no longer resembles the 52-control panel. The VSL covers
-       this ground until new screen recordings exist. -->
+  <!-- How-it-works carousel, parked (as on the live page): hiw-1..6 show the old Properties panel. -->
   <template data-paused-hiw>
     <!-- VIDEO CAROUSEL -->
     <section class="carousel-section">
@@ -491,19 +506,19 @@
   <div class="foot__base"><span>&copy; 2026 Artzen Media</span><span>Made by an editor</span></div>
 </footer>
 
-<!-- Floating buy bar: shows once the hero has scrolled past, hides at the closing buy card -->
-<div class="sbar rim" id="bar" aria-hidden="true">
-  <img class="sbar__thumb" src="/assets/posters/text-vsl.jpg" alt="" width="46" height="46">
+<!-- Buy bar: a strip along the bottom once the hero has scrolled away, gone again at the closing buy box -->
+<div class="sbar" id="bar" aria-hidden="true">
+  <img class="sbar__thumb" src="/assets/posters/text-vsl.jpg" alt="" width="40" height="40">
   <span class="sbar__name">Creator Text Animations</span>
-  <span class="sbar__price">$47 <s>$60</s><span class="badge">Save $13</span></span>
-  <a data-cta="stickybar" data-product="Creator Text Animations Pack" data-product-id="text-animations" data-value="47" class="btn btn--light btn--sm" tabindex="-1" href="https://buy.polar.sh/polar_cl_AhadUPAdE3QPgjZdzswMJQKcmGugh8lGyGlMV2m4MAp">Buy now<span class="sbar__btnprice">&nbsp;&middot; $47</span></a>
+  <span class="sbar__price">$47 <s>$60</s></span>
+  <a data-cta="stickybar" data-product="Creator Text Animations Pack" data-product-id="text-animations" data-value="47" class="btn btn--light btn--sm" tabindex="-1" href="https://buy.polar.sh/polar_cl_AhadUPAdE3QPgjZdzswMJQKcmGugh8lGyGlMV2m4MAp">Buy now</a>
 </div>
 
-<script src="/assets/am-shop.js?v=13" defer></script>
+<script src="/assets/am-shop.js?v=20" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ddc7e1d7ce974a1397478c75c100833b"}'></script>
 <!-- End Cloudflare Web Analytics -->
-<!-- Notify bell (join.artzenmedia.com/bell.js): signups are tagged "Bell: Shop" in Kit -->
+<!-- Notify bell (join.artzenmedia.com/bell.js) -->
 <script src="https://join.artzenmedia.com/bell.js" data-source="shop" defer></script>
 </body>
 </html>
