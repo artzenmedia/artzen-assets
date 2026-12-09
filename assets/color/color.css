@@ -1,8 +1,18 @@
-/* /color/ (Color Kit), page-only parts on top of am-shop.css (9 Dec 2026, preview; rev 3 moving hero).
-   Same Arthouse v4 rules: dark, hairlines, radius 0, weights 400/500, one solid button per view, blue only for the
-   playhead and hover. The shared before/after classes (.ba, .ba__line, .ba__knob, .ba__lab) are reused here for
-   still images and the hero; color.js drives them (the shared /sfx code only touches #ba). */
+/* /color/ (Color Kit), page-only parts on top of am-shop.css (9 Dec 2026, preview; rev 4: more colour).
+   Arthouse v4 underneath: dark, hairlines, radius 0, weights 400/500, one solid button per view. This page breaks it on
+   purpose to show more colour: graded frames (the strip, the kit pictures, the close) and one warm accent, used only
+   for small marks (the eyebrow, Recommended, the active shot, the open FAQ, link hover, focus, the picked sample).
+   The header, the footer and the buttons keep the shared blue. The shared before/after classes (.ba, .ba__line,
+   .ba__knob, .ba__lab) are reused for still images and the hero; color.js drives them (the shared /sfx code only
+   touches #ba). */
+:root { --ck-accent: #F2A93B; }
 #kit { --tier-pad: clamp(24px, 3vw, 40px); }
+
+/* the accent on this page's own marks; links in the page hover warm, keyboard focus rings too */
+.hero--ck .hero__status { color: var(--ck-accent); }
+main .link:hover, main .fine a:hover { color: var(--ck-accent); text-decoration-color: currentColor; }
+main :focus-visible { outline-color: var(--ck-accent); }
+.faq summary:hover::after, .faq details[open] summary::after { color: var(--ck-accent); }
 
 /* ---------- hero: Ben's footage fills the hero, bright. Color Kit on the left of the line, log on the right.
    Layers inside the media box: the video (it only feeds the canvas), the graded first frame over it (::before, the
@@ -38,15 +48,16 @@
 .hero--ck .hero__in::before { content: ""; position: absolute; z-index: -1; top: -140px; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); pointer-events: none;
   background: linear-gradient(180deg, rgba(12, 12, 12, 0) 0, rgba(12, 12, 12, .5) 180px, rgba(12, 12, 12, .82) 100%); }
 
-/* hero words: the sub line under the title, the small Apple Log link under the button */
+/* hero words: the sub line under the title; the price and the button (the first screen sells Color Kit only) */
 .hero__sub { margin-top: 20px; font-size: 17px; line-height: 1.45; color: var(--soft); max-width: 32em; }
 .hero__cta { display: grid; justify-items: end; gap: 12px; }
-.hero__alt { font-size: 13px; line-height: 1.4; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px;
-  text-underline-offset: 4px; text-decoration-color: var(--line-2); transition: color .3s var(--ease), text-decoration-color .3s var(--ease); }
-.hero__alt:hover { color: var(--blue); text-decoration-color: currentColor; }
 
 /* a text link whose words may wrap on a phone */
 .link--wrap { white-space: normal; line-height: 1.45; padding: 12px 0; text-align: left; }
+
+/* ---------- the look: six graded frames, full bleed, 4:5, a dark 2 px seam between them (3 x 2 on a phone) ---------- */
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin-top: clamp(40px, 5vw, 72px); background: var(--bg); }
+.strip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 400px; object-fit: cover; background: var(--tile); }
 
 /* ---------- before and after: two stills, the shared line and handle ---------- */
 .cba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
@@ -59,8 +70,8 @@
 .pairs button { padding: 0; height: 52px; background: none; border: 0; border-radius: 0; text-align: left; cursor: pointer;
   font: 500 13px/52px var(--font); color: var(--muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
   text-decoration-color: transparent; transition: color .25s var(--ease), text-decoration-color .25s var(--ease); }
-.pairs button:hover { color: var(--blue); }
-.pairs button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--text); }
+.pairs button:hover { color: var(--ck-accent); }
+.pairs button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--ck-accent); }
 
 /* ---------- shot on iPhone: the words on the left, an upright phone-sized frame on the right ---------- */
 .iph { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr auto;
@@ -82,7 +93,7 @@
   border: 0; border-radius: 0; color: var(--text); font: 500 15px/40px var(--font); letter-spacing: -.01em; cursor: pointer;
   text-overflow: ellipsis; transition: color .25s var(--ease);
 }
-.try__cam select:hover { color: var(--blue); }
+.try__cam select:hover { color: var(--ck-accent); }
 .try__cam select option { background: var(--tile); color: var(--text); }
 .try__file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
@@ -108,9 +119,11 @@
 .try__smp img { width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: opacity .25s var(--ease); }
 .try__smp::after { content: ""; position: absolute; inset: 0; border: 1px solid transparent; transition: border-color .25s var(--ease); pointer-events: none; }
 .try__smp:hover img, .try__smp.is-on img { opacity: 1; }
-.try__smp:hover::after { border-color: var(--blue); }
-.try__smp.is-on::after { border-color: var(--text); }
-.try__end { margin-top: 22px; border-top: 1px solid var(--line); }
+.try__smp:hover::after { border-color: var(--ck-accent); }
+.try__smp.is-on::after { border-color: var(--ck-accent); }
+/* Color Kit for every camera, then this camera's LUT under it */
+.try__end { display: grid; justify-items: start; margin-top: 22px; border-top: 1px solid var(--line); }
+.try__end .try__one { padding-top: 0; }
 
 /* ---------- how it works: three ruled rows, the numeral on the left axis, the step on the text axis ---------- */
 .how { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -118,16 +131,34 @@
 .how__n { font-size: clamp(34px, 3.6vw, 56px); line-height: 1; font-weight: 500; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .how p { font-size: 19px; line-height: 1.35; font-weight: 500; letter-spacing: -.02em; max-width: 24em; }
 
-/* ---------- pick your kit: two ruled columns, the bundle as one ruled row under them, the guarantee ---------- */
+/* ---------- pick your kit: two ruled columns, each with its pictures on top (one frame for One camera, four shots
+   from two cameras for Color Kit), the bundle as one ruled row under them, the guarantee ---------- */
 .tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
-.tier { display: grid; grid-template-rows: auto 1fr auto; padding-bottom: 28px; }
-.tier--apple { padding-right: var(--tier-pad); }
+.tier { display: flex; flex-direction: column; padding-bottom: 28px; }
+.tier--one { padding-right: var(--tier-pad); }
 .tier--kit { padding-left: var(--tier-pad); border-left: 1px solid var(--line); }
+.tier__pic { aspect-ratio: 2 / 1; margin-top: 24px; overflow: hidden; background: var(--tile); }
+.tier__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tier__pic--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--bg); }
+.tier__pic--grid img { min-height: 0; background: var(--tile); }
 .tier__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
 .tier__name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
 .tier__name h3 { font-size: 19px; }
-.tier__rec { color: var(--soft); }
-.tier__list { list-style: none; margin: 0 0 28px; padding: 0; }
+.tier__rec { color: var(--ck-accent); }
+/* the camera: label, select (16 px, so a phone doesn't zoom in on it), and the note's fixed space under it */
+.tier__pick { display: grid; justify-items: start; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+.tier__pick select {
+  -webkit-appearance: none; appearance: none; width: 100%; max-width: 100%; height: 44px; padding: 0 26px 0 0; margin: 4px 0 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23F2F1ED' stroke-width='1.3'/%3E%3C/svg%3E") 100% 50% / 12px 12px no-repeat;
+  border: 0; border-radius: 0; color: var(--text); font: 500 16px/44px var(--font); letter-spacing: -.01em; cursor: pointer;
+  text-overflow: ellipsis; transition: color .25s var(--ease);
+}
+.tier__pick select:hover { color: var(--ck-accent); }
+.tier__pick select option { background: var(--tile); color: var(--text); }
+.tier__note { display: grid; width: 100%; }
+.tier__note > p { grid-area: 1 / 1; margin: 0; line-height: 1.45; }
+.tier__hold { visibility: hidden; }
+.tier__list { flex: 1 0 auto; list-style: none; margin: 0 0 28px; padding: 0; }
 .tier__list li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--soft); }
 .tier__cta { display: flex; align-items: center; min-height: 52px; }
 .tier__cta .link { line-height: 52px; }
@@ -136,7 +167,6 @@
 .bundle__body { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; padding-left: var(--tier-pad); }
 .bundle__text { min-width: 0; max-width: 30em; }
 .bundle__text p:first-child { font-size: 15px; line-height: 1.45; color: var(--soft); }
-.bundle__text .fine { margin-top: 4px; }
 .bundle__body .link { flex: none; }
 .kit__guarantee { margin-top: 16px; }
 
@@ -163,9 +193,20 @@
 .madeby__body { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 24px; }
 .madeby__body p { font-size: 15px; color: var(--soft); }
 
-/* ---------- closing buy box: the button, the Apple Log link under it ---------- */
+/* ---------- closing buy box: a graded frame, full bleed, poster-style: the picture clear on top, the line and the buy
+   box at the foot, dark only from the words down ---------- */
 .close__buy { gap: 4px; }
 .close__alt { justify-self: start; }
+.close--ck { position: relative; isolation: isolate; overflow: hidden; border-top: 0;
+  padding-top: clamp(260px, 30vw, 460px); padding-bottom: clamp(64px, 7vw, 112px); }
+.close__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; pointer-events: none; background: var(--tile); }
+.close--ck::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0) 0, rgba(12, 12, 12, 0) 42%, rgba(12, 12, 12, .68) 72%, rgba(12, 12, 12, .9) 100%); }
+@media (orientation: portrait) {
+  .close--ck { padding-top: 64vw; }
+  .close__bg { object-position: 38% 50%; }
+  .close--ck::before { background: linear-gradient(180deg, rgba(12, 12, 12, 0) 0, rgba(12, 12, 12, 0) 36%, rgba(12, 12, 12, .72) 62%, rgba(12, 12, 12, .9) 100%); }
+}
 
 /* one solid button per view: the buy bar steps aside while the kit table is on screen */
 html.is-kit .sbar.show { transform: translateY(101%); }
@@ -181,10 +222,10 @@ html.is-kit .sbar.show { transform: translateY(101%); }
   .iph__foot .pairs { border-top: 0; }
   .how li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; padding: 22px 0 24px; }
   .how p { font-size: 17px; }
-  /* phones: Color Kit (recommended) first, then the Apple Log Kit, then the bundle */
+  /* phones: Color Kit (recommended) first, then One camera, then the bundle */
   .tiers { grid-template-columns: minmax(0, 1fr); }
   .tier--kit { order: -1; padding-left: 0; border-left: 0; }
-  .tier--apple { padding-right: 0; border-top: 1px solid var(--line-2); }
+  .tier--one { padding-right: 0; border-top: 1px solid var(--line-2); }
   .bundle { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 22px 0 10px; }
   .bundle h3 { padding-right: 0; }
   .bundle__body { padding-left: 0; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -218,9 +259,11 @@ html.is-kit .sbar.show { transform: translateY(101%); }
   .hero--ck .hero__cta { order: -1; }
 }
 
+@media (max-width: 700px) {
+  .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 600px) {
   .hero__cta { justify-items: stretch; }
-  .hero__alt { justify-self: start; }
   .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pairs:not(.pairs--3) button:nth-child(-n + 3) { border-bottom: 1px solid var(--line); }
   .try__bar { flex-wrap: wrap; gap: 0 16px; }

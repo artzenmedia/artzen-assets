@@ -1,13 +1,16 @@
-/* /color/ (Color Kit), page-only behaviour (9 Dec 2026, preview; rev 3). Runs after am-shop.js, needs nothing else.
+/* /color/ (Color Kit), page-only behaviour (9 Dec 2026, preview; rev 4). Runs after am-shop.js, needs nothing else.
    0. The hero: Ben's footage moving, Color Kit on the left of the line, log on the right, drawn on one canvas.
    1. Before and after (Sony, and the upright iPhone frame): drag anywhere on the frame to move the line, log on the
       left, Color Kit on the right; each row of shot names swaps its pair (a pair loads only when hovered or picked).
    2. Try it on your clip: a still or a video frame, graded in the browser with WebGL2 from the camera's preview LUT.
-      A sample sets its own camera; the link under the tool offers the Apple Log Kit when an Apple Log camera is picked.
+      A sample sets its own camera; the second link under the tool offers that camera's LUT (One camera, $39).
       Each LUT is a 17-point 3D LUT packed as a 289x17 PNG: pixel (r + 17*b, g) holds the output for input (r, g, b) / 16.
       Lookup is trilinear by hand (texelFetch, NEAREST): a bilinear r/g lookup in the two b slices, then a mix.
       The values are used as they are (sRGB-encoded in, sRGB-encoded out, no linearising). Nothing is uploaded.
-   3. The buy bar steps aside while the kit table is on screen (one solid button per view). */
+   3. The buy bar steps aside while the kit table is on screen (one solid button per view).
+   4. One camera ($39): the picked camera goes on its buy link (data-camera, and the link for that camera), with a
+      note under the select for the two picks that need the camera maker's free LUT first. Any link with data-pick
+      (Shot on iPhone, Try it) picks its camera before the page jumps to #one-camera. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -278,15 +281,21 @@
     var input = document.getElementById('tryFile'), pick = document.getElementById('tryPick'), msg = document.getElementById('tryMsg');
     var smps = [].slice.call(document.querySelectorAll('.try__smp'));
     var W = 0, H = 0, raf = 0, job = 0, started = false, cam = sel.value;
-    /* the link under the tool follows the camera: either iPhone Apple Log pick offers the Apple Log Kit */
-    var cta = document.getElementById('tryCta');
-    var ctaBase = cta && { text: cta.textContent, product: cta.getAttribute('data-product'), value: cta.getAttribute('data-value') };
+    /* "Only need this camera?" follows the tool's camera: the One camera pick for it (both iPhones are one LUT pack,
+       both Fujifilms too) */
+    var oneLink = document.getElementById('tryOne');
+    var PICK = {
+      'lut17-sony-s-log3.png': 'sony-slog3', 'lut17-canon-log-3.png': 'canon-log3', 'lut17-panasonic-v-log.png': 'panasonic-vlog',
+      'lut17-fujifilm-f-log2.png': 'fujifilm-flog', 'lut17-fujifilm-f-log.png': 'fujifilm-flog', 'lut17-nikon-n-log.png': 'nikon-nlog',
+      'lut17-dji-d-log.png': 'dji-dlog', 'lut17-iphone-15-16-pro-apple-log.png': 'iphone-applelog',
+      'lut17-iphone-17-pro-apple-log-2.png': 'iphone-applelog', 'lut17-blackmagic-film-gen-5.png': 'bmd-film5',
+      'lut17-arri-logc3.png': 'arri-logc3', 'lut17-red-log3g10.png': 'red-log3g10', 'lut17-rec709-no-log.png': 'rec709'
+    };
     function syncCta() {
-      if (!cta) return;
-      var apple = /apple-log/.test(cam);
-      cta.textContent = apple ? cta.getAttribute('data-apple-text') : ctaBase.text;
-      cta.setAttribute('data-product', apple ? cta.getAttribute('data-apple-product') : ctaBase.product);
-      cta.setAttribute('data-value', apple ? cta.getAttribute('data-apple-value') : ctaBase.value);
+      var id = PICK[cam];
+      if (!oneLink || !id) return;
+      oneLink.setAttribute('data-pick', id);
+      oneLink.setAttribute('data-camera', id);
     }
     var src2d = document.createElement('canvas'), ctx = src2d.getContext('2d', { willReadFrequently: true });
 
@@ -483,4 +492,35 @@
   if (tiers && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
     root.classList.toggle('is-kit', es[0].isIntersecting);
   }).observe(tiers);
+
+  /* ================= 4. one camera: the picked camera on the $39 link, the note, the links that pick for you ================= */
+  var oneSel = document.getElementById('oneCam');
+  if (oneSel) (function () {
+    /* each camera's own checkout: #kit placeholders until the Polar links exist (one product per camera) */
+    var CHECKOUT = {
+      'sony-slog3': '#kit', 'canon-log3': '#kit', 'panasonic-vlog': '#kit', 'fujifilm-flog': '#kit', 'nikon-nlog': '#kit',
+      'dji-dlog': '#kit', 'iphone-applelog': '#kit', 'bmd-film5': '#kit', 'arri-logc3': '#kit', 'red-log3g10': '#kit',
+      'rec709': '#kit'
+    };
+    var buy = document.getElementById('oneBuy'), note = document.getElementById('oneNote');
+    var hold = document.querySelector('.tier__hold');
+    /* the longest note holds the space under the select, so a note coming or going never moves the list */
+    if (hold) hold.textContent = [].reduce.call(oneSel.options, function (t, o) {
+      var n = o.getAttribute('data-note') || ''; return n.length > t.length ? n : t; }, '');
+    /* the select is the truth (a browser may bring back an earlier pick on reload or Back, without a change event) */
+    function sync() {
+      var id = oneSel.value, o = oneSel.options[oneSel.selectedIndex], t = (o && o.getAttribute('data-note')) || '';
+      if (buy && CHECKOUT.hasOwnProperty(id)) { buy.setAttribute('data-camera', id); buy.setAttribute('href', CHECKOUT[id]); }
+      if (note && note.textContent !== t) note.textContent = t;
+    }
+    oneSel.addEventListener('change', sync);
+    addEventListener('pageshow', sync);
+    /* Shot on iPhone and Try it pick their camera first; the page then jumps to the picker as usual */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-pick]'), id = a && a.getAttribute('data-pick');
+      if (!id || !CHECKOUT.hasOwnProperty(id)) return;
+      oneSel.value = id; sync();
+    });
+    sync();
+  })();
 })();

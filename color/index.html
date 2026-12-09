@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://shop.artzenmedia.com/assets/posters/color.jpg">
   <title>Color Kit - Artzen Media</title>
   <link rel="stylesheet" href="/assets/am-shop.css?v=22">
-  <link rel="stylesheet" href="/assets/color/color.css?v=3">
+  <link rel="stylesheet" href="/assets/color/color.css?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Inter Tight backs up Helvetica -->
@@ -52,7 +52,9 @@
 </header>
 
 <!-- Every buy link is a #kit placeholder until launch: the Polar checkout links replace the hrefs then.
-     data-product: color-kit ($79), apple-log-kit ($39), everything-bundle ($119). -->
+     data-product: color-kit ($79), one-camera ($39, data-camera = the picked camera's id), color-kit-sfx ($99).
+     The $39 one-camera checkout is the link in Pick your kit; color.js gives it the picked camera's link.
+     The other $39 links (Shot on iPhone, Try it, the close) go to #one-camera, the camera picker, and stay that way. -->
 <main>
   <!-- HERO: Ben's own Sony S-Log3 footage moving, Color Kit on the left of the line, the same frame in log on the right.
        color.js gives the video one side-by-side file (wide, or tall on upright screens) and paints both halves on the
@@ -79,7 +81,6 @@
             <p class="hero__price"><b>$79</b></p>
             <a data-cta="hero" data-product="color-kit" data-value="79" id="heroBuy" class="btn btn--light" href="#kit">Get Color Kit</a>
           </div>
-          <a data-cta="hero-applelog" data-product="apple-log-kit" data-value="39" class="hero__alt" href="#kit">Shoot Apple Log on an iPhone? There's a $39 kit.</a>
         </div>
       </div>
     </div>
@@ -92,6 +93,17 @@
     <div><b>13</b><span class="meta">PowerGrades</span></div>
     <div><b>13</b><span class="meta">LUTs in 2 sizes</span></div>
   </div></section>
+
+  <!-- THE LOOK: six graded frames, full bleed (Sony and iPhone mixed). Each is a 560x700 crop of the after image with the
+       same name in /assets/color/ba/ or /assets/color/ba-iphone/, so new footage means new crops. -->
+  <div class="strip" aria-hidden="true">
+    <img src="/assets/color/look/strip-fountain.jpg" alt="" width="560" height="700" loading="lazy" decoding="async" draggable="false">
+    <img src="/assets/color/look/strip-crossing.jpg" alt="" width="560" height="700" loading="lazy" decoding="async" draggable="false">
+    <img src="/assets/color/look/strip-tower.jpg" alt="" width="560" height="700" loading="lazy" decoding="async" draggable="false">
+    <img src="/assets/color/look/strip-scooter.jpg" alt="" width="560" height="700" loading="lazy" decoding="async" draggable="false">
+    <img src="/assets/color/look/strip-street.jpg" alt="" width="560" height="700" loading="lazy" decoding="async" draggable="false">
+    <img src="/assets/color/look/strip-van.jpg" alt="" width="560" height="700" loading="lazy" decoding="async" draggable="false">
+  </div>
 
   <!-- BEFORE AND AFTER (Sony S-Log3): drag anywhere on the frame; log on the left of the line, Color Kit on the right -->
   <section class="section" id="compare" aria-labelledby="ba-title">
@@ -142,7 +154,7 @@
           <button type="button" data-pair="tower" aria-pressed="false">Tower</button>
           <button type="button" data-pair="fountain" aria-pressed="false">Fountain</button>
         </div>
-        <a data-cta="iphone" data-product="apple-log-kit" data-value="39" class="link link--wrap" href="#kit">Only shoot Apple Log? Get the Apple Log Kit &middot; $39</a>
+        <a data-cta="iphone" data-product="one-camera" data-camera="iphone-applelog" data-value="39" data-pick="iphone-applelog" class="link link--wrap" href="#one-camera">Only shoot on iPhone? Get the iPhone LUT &middot; $39</a>
       </div>
     </div>
   </section>
@@ -184,10 +196,11 @@
             <button type="button" class="try__smp" data-src="sample-applelog2-street.jpg" data-cam="lut17-iphone-17-pro-apple-log-2.png" aria-label="Sample: street, iPhone 17 Pro Apple Log 2"><img src="/assets/color/try/thumb-applelog2-street.jpg" alt="" width="202" height="360" loading="lazy" draggable="false"></button>
           </div>
         </div>
-        <!-- the link follows the camera: an iPhone Apple Log pick swaps it to the Apple Log Kit (color.js) -->
+        <!-- Color Kit for every camera; under it this camera's LUT: color.js keeps data-pick on the tool's camera
+             (both iPhones = iphone-applelog, both Fujifilms = fujifilm-flog) -->
         <div class="try__end">
-          <a data-cta="try" data-product="color-kit" data-value="79" class="link link--wrap try__cta" id="tryCta" href="#kit"
-             data-apple-text="Like it? Get the Apple Log Kit &middot; $39" data-apple-product="apple-log-kit" data-apple-value="39">Like it? Get Color Kit &middot; $79</a>
+          <a data-cta="try" data-product="color-kit" data-value="79" class="link link--wrap try__cta" id="tryCta" href="#kit">Like it? Get Color Kit &middot; $79</a>
+          <a data-cta="try" data-product="one-camera" data-camera="sony-slog3" data-value="39" data-pick="sony-slog3" class="link link--wrap try__one" id="tryOne" href="#one-camera">Only need this camera? Get its LUT &middot; $39</a>
         </div>
       </div>
     </div>
@@ -207,25 +220,52 @@
     </div>
   </section>
 
-  <!-- PICK YOUR KIT: two ruled columns (Color Kit leads on a phone), the bundle as one ruled row, the guarantee -->
+  <!-- PICK YOUR KIT: two ruled columns (Color Kit leads on a phone), each with its pictures on top; the bundle as one
+       ruled row, the guarantee. One camera: the select sets the camera on the $39 link (color.js); a note shows for the
+       two picks that need the camera maker's free LUT first. The pictures are crops of the after images (see THE LOOK). -->
   <section class="section section--line" id="kit" aria-labelledby="kit-title">
     <div class="wrap">
       <div class="section__head">
         <h2 id="kit-title">Pick your kit</h2>
-        <p class="lede">If you only shoot Apple Log on an iPhone 15 Pro or newer, the Apple Log Kit has everything you need. For any other camera, or for normal footage, get Color Kit.</p>
+        <p class="lede">Color Kit has everything: PowerGrades for DaVinci Resolve and LUTs for every camera. If you only need one camera and don't use Resolve, you can buy just its LUT.</p>
       </div>
       <div class="tiers">
-        <div class="tier tier--apple">
-          <div class="tier__head"><div class="tier__name"><h3>Apple Log Kit</h3></div><p class="price__amt"><b>$39</b></p></div>
+        <div class="tier tier--one" id="one-camera">
+          <div class="tier__pic" aria-hidden="true"><img src="/assets/color/look/kit-lake.jpg" alt="" width="1120" height="630" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="tier__head"><div class="tier__name"><h3>One camera</h3></div><p class="price__amt"><b>$39</b></p></div>
+          <div class="tier__pick">
+            <label class="meta" for="oneCam">Your camera</label>
+            <select id="oneCam">
+              <option value="sony-slog3">Sony S-Log3</option>
+              <option value="canon-log3">Canon Log 3</option>
+              <option value="panasonic-vlog">Panasonic V-Log</option>
+              <option value="fujifilm-flog">Fujifilm F-Log and F-Log2</option>
+              <option value="nikon-nlog">Nikon N-Log</option>
+              <option value="dji-dlog" data-note="Shooting D-Log M or D-Log2? You add DJI's free LUT first, then the Color Kit LUT. The guide shows how.">DJI D-Log, D-Log M or D-Log2</option>
+              <option value="iphone-applelog">iPhone Apple Log and Apple Log 2</option>
+              <option value="bmd-film5">Blackmagic Film Gen 5</option>
+              <option value="arri-logc3">ARRI LogC3</option>
+              <option value="red-log3g10">RED Log3G10</option>
+              <option value="rec709" data-note="Shooting GoPro Log? You add GoPro's free LUT first, then this one.">Normal footage, no log (Rec.709)</option>
+            </select>
+            <!-- the note for the picked camera; the hidden copy of the longest note keeps its space, so nothing moves -->
+            <div class="tier__note"><p class="fine" id="oneNote" aria-live="polite"></p><p class="fine tier__hold" aria-hidden="true"></p></div>
+          </div>
           <ul class="tier__list">
-            <li>PowerGrades and LUTs for Apple Log (iPhone 15 and 16 Pro) and Apple Log 2 (iPhone 17 Pro)</li>
-            <li>Works in DaVinci Resolve, Premiere Pro, Final Cut Pro and CapCut</li>
-            <li>Clean PowerGrades without film texture</li>
-            <li>Install guide and node card (PDF)</li>
+            <li>The Color Kit LUT for the camera you pick</li>
+            <li>Works in Premiere Pro, Final Cut Pro, CapCut and DaVinci Resolve</li>
+            <li>65-point and 33-point versions</li>
+            <li>Install guide (PDF)</li>
           </ul>
-          <div class="tier__cta"><a data-cta="tier" data-product="apple-log-kit" data-value="39" class="link" href="#kit">Get the Apple Log Kit &middot; $39</a></div>
+          <div class="tier__cta"><a data-cta="tier" data-product="one-camera" data-camera="sony-slog3" data-value="39" class="link" id="oneBuy" href="#kit">Get the LUT &middot; $39</a></div>
         </div>
         <div class="tier tier--kit">
+          <div class="tier__pic tier__pic--grid" aria-hidden="true">
+            <img src="/assets/color/look/kit-van.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" draggable="false">
+            <img src="/assets/color/look/kit-tower.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" draggable="false">
+            <img src="/assets/color/look/kit-fountain.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" draggable="false">
+            <img src="/assets/color/look/kit-crossing.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" draggable="false">
+          </div>
           <div class="tier__head"><div class="tier__name"><h3>Color Kit</h3><span class="meta tier__rec">Recommended</span></div><p class="price__amt"><b>$79</b></p></div>
           <ul class="tier__list">
             <li>PowerGrades and LUTs for all 13 cameras, Apple Log included</li>
@@ -239,16 +279,15 @@
         </div>
       </div>
       <div class="bundle">
-        <h3>Everything Bundle</h3>
+        <h3>Color Kit + SFX Collection</h3>
         <div class="bundle__body">
           <div class="bundle__text">
-            <p>Color Kit, Text Animations and the SFX Collection. $171 if you buy them one by one.</p>
-            <p class="fine">Text Animations are for Premiere Pro only.</p>
+            <p>Color Kit and my SFX Collection. $124 if you buy them one by one.</p>
           </div>
-          <a data-cta="bundle" data-product="everything-bundle" data-value="119" class="link" href="#kit">Get everything &middot; $119</a>
+          <a data-cta="bundle" data-product="color-kit-sfx" data-value="99" class="link" href="#kit">Get both &middot; $99</a>
         </div>
       </div>
-      <p class="fine kit__guarantee">30-day guarantee. If it doesn't work on your footage, reply to your receipt and I'll refund you.</p>
+      <p class="fine kit__guarantee">30-day guarantee. If it doesn't work on your footage, reply to your receipt and I'll refund you. Picked the wrong camera? Reply and I'll swap it.</p>
     </div>
   </section>
 
@@ -317,7 +356,7 @@
       <div>
         <details open>
           <summary>PowerGrades or LUTs?</summary>
-          <p>Color Kit has both. Use the PowerGrades in DaVinci Resolve, where you can change every part of the look. Use the LUTs in Premiere Pro, Final Cut Pro or CapCut.</p>
+          <p>Color Kit has both. Use the PowerGrades in DaVinci Resolve, where you can change every part of the look. Use the LUTs in Premiere Pro, Final Cut Pro or CapCut. Only need one camera and don't use Resolve? Get just its LUT for $39.</p>
         </details>
         <details>
           <summary>Does it work with free DaVinci Resolve?</summary>
@@ -355,8 +394,10 @@
     </div>
   </section>
 
-  <!-- FINAL CTA: the line on the axis, the buy box beside it -->
-  <section class="close" aria-labelledby="final-title">
+  <!-- FINAL CTA: the line on the axis, the buy box beside it, a graded frame behind them (a 1440x810 copy of
+       /assets/color/ba/tree-after.jpg; loads only near the end of the page) -->
+  <section class="close close--ck" aria-labelledby="final-title">
+    <img class="close__bg" src="/assets/color/look/close-tree.jpg" alt="" width="1440" height="810" loading="lazy" decoding="async" draggable="false" aria-hidden="true">
     <div class="wrap">
       <div>
         <h2 id="final-title">Give your next edit the film look.</h2>
@@ -365,7 +406,7 @@
         <div class="close__cta" id="finalActions">
           <a data-cta="final" data-product="color-kit" data-value="79" id="finalBuy" class="btn btn--light btn--block" href="#kit">Get Color Kit &middot; $79</a>
         </div>
-        <a data-cta="final" data-product="apple-log-kit" data-value="39" class="link close__alt" href="#kit">Apple Log Kit &middot; $39</a>
+        <a data-cta="final" data-product="one-camera" data-value="39" class="link close__alt" href="#one-camera">One camera &middot; $39</a>
       </div>
     </div>
   </section>
@@ -391,7 +432,7 @@
 </div>
 
 <script src="/assets/am-shop.js?v=22" defer></script>
-<script src="/assets/color/color.js?v=3" defer></script>
+<script src="/assets/color/color.js?v=4" defer></script>
 <!-- LAUNCH: the Cloudflare Web Analytics beacon and the notify bell (join.artzenmedia.com/bell.js, data-source="shop")
      go here, as on /sfx. Left out of the preview. -->
 </body>
