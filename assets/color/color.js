@@ -211,9 +211,9 @@
       else vid.pause();
     }
 
-    /* Cloudflare Pages answers a range request with the whole file (200, not 206), and Safari's MP4 player (Mac
-       and iPhone) stalls on that after the first bytes. So each file is fetched once in full and played from
-       memory; if the fetch fails, the plain URL is tried. */
+    /* Loaded straight from the Cloudflare host, this MP4 stalled at metadata in WebKit (Safari's engine), while it
+       played from a local server and the shop's other MP4s played from the same host (cause not found). So each
+       file is fetched once in full and played from memory; if the fetch fails, the plain URL is tried. */
     function source(f, done) {
       if (f.url) return done(f.url);
       if (!window.fetch || !window.URL || !URL.createObjectURL) return done(f.src);
