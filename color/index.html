@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://shop.artzenmedia.com/assets/posters/color.jpg">
   <title>Color Kit - Artzen Media</title>
   <link rel="stylesheet" href="/assets/am-shop.css?v=22">
-  <link rel="stylesheet" href="/assets/color/color.css?v=1">
+  <link rel="stylesheet" href="/assets/color/color.css?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Inter Tight backs up Helvetica -->
@@ -51,6 +51,8 @@
   <div class="ruler" aria-hidden="true"><div class="ruler__track"><div class="ruler__head"><svg viewBox="0 0 520 1300"><path fill="#0099FE" d="M0 0H520V286L280 493V1300H240V493L0 286Z"/></svg></div></div></div>
 </header>
 
+<!-- Every buy link is a #kit placeholder until launch: the Polar checkout links replace the hrefs then.
+     data-product: color-kit ($79), apple-log-kit ($39), everything-bundle ($119). -->
 <main>
   <!-- HERO: the graded lake frame, poster only (no video yet). Upright screens get the tall frame. -->
   <section class="hero" aria-labelledby="hero-title">
@@ -62,10 +64,12 @@
       <div class="hero__row">
         <div class="apps">DaVinci Resolve 19+ &middot; Premiere Pro &middot; Final Cut Pro &middot; CapCut</div>
         <p>Drop it on your log footage and it looks like film.</p>
-        <div class="hero__buy" id="heroActions">
-          <p class="hero__price"><b>$99</b></p>
-          <!-- placeholder: the Polar checkout link replaces #kit at launch -->
-          <a data-cta="hero" data-product="color-kit" data-value="99" id="heroBuy" class="btn btn--light" href="#kit">Get Color Kit</a>
+        <div class="hero__cta">
+          <div class="hero__buy" id="heroActions">
+            <p class="hero__price"><b>$79</b></p>
+            <a data-cta="hero" data-product="color-kit" data-value="79" id="heroBuy" class="btn btn--light" href="#kit">Get Color Kit</a>
+          </div>
+          <a data-cta="hero-applelog" data-product="apple-log-kit" data-value="39" class="hero__alt" href="#kit">Shoot Apple Log on an iPhone? There's a $39 kit.</a>
         </div>
       </div>
     </div>
@@ -74,19 +78,19 @@
   <!-- THE KIT IN NUMBERS -->
   <section class="wrap" aria-label="The kit in numbers"><div class="nums">
     <div><b>13</b><span class="meta">Cameras</span></div>
-    <div><b>26</b><span class="meta">PowerGrades</span></div>
-    <div><b>26</b><span class="meta">LUTs</span></div>
-    <div><b>10</b><span class="meta">Labelled nodes</span></div>
+    <div><b>4</b><span class="meta">Apps</span></div>
+    <div><b>13</b><span class="meta">PowerGrades</span></div>
+    <div><b>13</b><span class="meta">LUTs in 2 sizes</span></div>
   </div></section>
 
-  <!-- BEFORE AND AFTER: drag anywhere on the frame; log on the left of the line, Color Kit on the right -->
+  <!-- BEFORE AND AFTER (Sony S-Log3): drag anywhere on the frame; log on the left of the line, Color Kit on the right -->
   <section class="section" id="compare" aria-labelledby="ba-title">
     <div class="wrap">
       <div class="section__head">
         <h2 id="ba-title">Before and after</h2>
         <p class="lede">Straight out of the camera, then one click. Everything here was shot on Sony S-Log3.</p>
       </div>
-      <div class="ba cba" id="colorBa">
+      <div class="ba cba" id="colorBa" data-dir="/assets/color/ba/" data-log="log footage">
         <img class="ba__before" src="/assets/color/ba/lake-before.jpg" alt="Lake, log footage" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
         <img class="ba__after" src="/assets/color/ba/lake-after.jpg" alt="Lake, with Color Kit" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
         <span class="meta ba__lab ba__lab--b">Log</span>
@@ -94,13 +98,41 @@
         <span class="ba__line" aria-hidden="true"></span>
         <span class="ba__knob" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4"/></svg></span>
       </div>
-      <div class="pairs" aria-label="Shots">
+      <div class="pairs" data-for="colorBa" aria-label="Shots">
         <button type="button" data-pair="lake" aria-pressed="true">Lake</button>
         <button type="button" data-pair="beach" aria-pressed="false">Beach</button>
         <button type="button" data-pair="tree" aria-pressed="false">Tree</button>
         <button type="button" data-pair="scooter" aria-pressed="false">Scooter</button>
         <button type="button" data-pair="crossing" aria-pressed="false">Crossing</button>
         <button type="button" data-pair="van" aria-pressed="false">Van</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOT ON IPHONE: the same slider in an upright, phone-sized frame. Only Street loads with the section. -->
+  <section class="section section--line" id="iphone" aria-labelledby="iphone-title">
+    <div class="wrap iph">
+      <div class="iph__head">
+        <h2 id="iphone-title">Shot on iPhone</h2>
+        <p class="lede">Apple Log from an iPhone 17 Pro, then one click.</p>
+      </div>
+      <div class="iph__media">
+        <div class="ba cba cba--tall" id="iphoneBa" data-dir="/assets/color/ba-iphone/" data-log="Apple Log footage">
+          <img class="ba__before" src="/assets/color/ba-iphone/street-before.jpg" alt="Street, Apple Log footage" width="607" height="1080" loading="lazy" decoding="async" draggable="false">
+          <img class="ba__after" src="/assets/color/ba-iphone/street-after.jpg" alt="Street, with Color Kit" width="607" height="1080" loading="lazy" decoding="async" draggable="false">
+          <span class="meta ba__lab ba__lab--b">Log</span>
+          <span class="meta ba__lab ba__lab--a">Color Kit</span>
+          <span class="ba__line" aria-hidden="true"></span>
+          <span class="ba__knob" role="slider" tabindex="0" aria-label="Before and after, shot on iPhone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4"/></svg></span>
+        </div>
+      </div>
+      <div class="iph__foot">
+        <div class="pairs pairs--3" data-for="iphoneBa" aria-label="iPhone shots">
+          <button type="button" data-pair="street" aria-pressed="true">Street</button>
+          <button type="button" data-pair="tower" aria-pressed="false">Tower</button>
+          <button type="button" data-pair="fountain" aria-pressed="false">Fountain</button>
+        </div>
+        <a data-cta="iphone" data-product="apple-log-kit" data-value="39" class="link link--wrap" href="#kit">Only shoot Apple Log? Get the Apple Log Kit &middot; $39</a>
       </div>
     </div>
   </section>
@@ -135,45 +167,78 @@
             <p class="fine try__print">This is a lighter preview of the color. Halation, glow and grain only show up in Resolve.</p>
           </div>
           <div class="try__smps">
-            <button type="button" class="try__smp" data-src="sample-slog3-beach.jpg" aria-label="Sample: beach"><img src="/assets/color/try/thumb-beach.jpg" alt="" width="360" height="203" loading="lazy" draggable="false"></button>
-            <button type="button" class="try__smp" data-src="sample-slog3-nz_lake.jpg" aria-label="Sample: lake"><img src="/assets/color/try/thumb-nz_lake.jpg" alt="" width="360" height="203" loading="lazy" draggable="false"></button>
-            <button type="button" class="try__smp" data-src="sample-slog3-greenA.jpg" aria-label="Sample: green"><img src="/assets/color/try/thumb-greenA.jpg" alt="" width="203" height="360" loading="lazy" draggable="false"></button>
-            <button type="button" class="try__smp" data-src="sample-slog3-face.jpg" aria-label="Sample: face"><img src="/assets/color/try/thumb-face.jpg" alt="" width="203" height="360" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-slog3-beach.jpg" data-cam="lut17-sony-s-log3.png" aria-label="Sample: beach, Sony S-Log3"><img src="/assets/color/try/thumb-beach.jpg" alt="" width="360" height="203" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-slog3-nz_lake.jpg" data-cam="lut17-sony-s-log3.png" aria-label="Sample: lake, Sony S-Log3"><img src="/assets/color/try/thumb-nz_lake.jpg" alt="" width="360" height="203" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-slog3-greenA.jpg" data-cam="lut17-sony-s-log3.png" aria-label="Sample: green, Sony S-Log3"><img src="/assets/color/try/thumb-greenA.jpg" alt="" width="203" height="360" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-slog3-face.jpg" data-cam="lut17-sony-s-log3.png" aria-label="Sample: face, Sony S-Log3"><img src="/assets/color/try/thumb-face.jpg" alt="" width="203" height="360" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-applelog2-street.jpg" data-cam="lut17-iphone-17-pro-apple-log-2.png" aria-label="Sample: street, iPhone 17 Pro Apple Log 2"><img src="/assets/color/try/thumb-applelog2-street.jpg" alt="" width="202" height="360" loading="lazy" draggable="false"></button>
           </div>
+        </div>
+        <!-- the link follows the camera: an iPhone Apple Log pick swaps it to the Apple Log Kit (color.js) -->
+        <div class="try__end">
+          <a data-cta="try" data-product="color-kit" data-value="79" class="link link--wrap try__cta" id="tryCta" href="#kit"
+             data-apple-text="Like it? Get the Apple Log Kit &middot; $39" data-apple-product="apple-log-kit" data-apple-value="39">Like it? Get Color Kit &middot; $79</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PICK YOUR KIT: two ruled columns -->
+  <!-- HOW IT WORKS: three ruled steps -->
+  <section class="section section--line" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="how-title">How it works</h2>
+      </div>
+      <ol class="how">
+        <li><span class="how__n">1</span><p>Pick the file for your camera.</p></li>
+        <li><span class="how__n">2</span><p>Drop it on your clip. In Resolve that's Apply Grade. In Premiere it's Input LUT.</p></li>
+        <li><span class="how__n">3</span><p>Set your exposure and white balance. That's it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PICK YOUR KIT: two ruled columns (Color Kit leads on a phone), the bundle as one ruled row, the guarantee -->
   <section class="section section--line" id="kit" aria-labelledby="kit-title">
     <div class="wrap">
       <div class="section__head">
         <h2 id="kit-title">Pick your kit</h2>
+        <p class="lede">If you only shoot Apple Log on an iPhone 15 Pro or newer, the Apple Log Kit has everything you need. For any other camera, or for normal footage, get Color Kit.</p>
       </div>
       <div class="tiers">
-        <div class="tier">
-          <div class="tier__head"><h3>Color Kit LUTs</h3><p class="price__amt"><b>$79</b></p></div>
+        <div class="tier tier--apple">
+          <div class="tier__head"><div class="tier__name"><h3>Apple Log Kit</h3></div><p class="price__amt"><b>$39</b></p></div>
           <ul class="tier__list">
-            <li>13 LUTs, one per camera, for Premiere Pro, Final Cut Pro, CapCut and Resolve</li>
-            <li>65-point LUTs for the best quality, plus 33-point ones for CapCut and phone apps</li>
-            <li>Install guide (PDF)</li>
+            <li>PowerGrades and LUTs for Apple Log (iPhone 15 and 16 Pro) and Apple Log 2 (iPhone 17 Pro)</li>
+            <li>Works in DaVinci Resolve, Premiere Pro, Final Cut Pro and CapCut</li>
+            <li>Clean PowerGrades without film texture</li>
+            <li>Install guide and node card (PDF)</li>
           </ul>
-          <div class="tier__cta"><a data-cta="tier" data-product="color-kit-luts" data-value="79" class="link" href="#kit">Just the LUTs &middot; $79</a></div>
+          <div class="tier__cta"><a data-cta="tier" data-product="apple-log-kit" data-value="39" class="link" href="#kit">Get the Apple Log Kit &middot; $39</a></div>
         </div>
-        <div class="tier">
-          <div class="tier__head"><h3>Color Kit</h3><p class="price__amt"><b>$99</b></p></div>
+        <div class="tier tier--kit">
+          <div class="tier__head"><div class="tier__name"><h3>Color Kit</h3><span class="meta tier__rec">Recommended</span></div><p class="price__amt"><b>$79</b></p></div>
           <ul class="tier__list">
-            <li>Everything in the LUTs</li>
-            <li>13 PowerGrades for DaVinci Resolve, one per camera</li>
-            <li>13 Clean PowerGrades: the same color without film texture</li>
-            <li>Halation, glow and grain you can turn up or down</li>
-            <li>Film-style Saturation and a Skin Fix node</li>
-            <li>A one-page card that explains every node</li>
+            <li>PowerGrades and LUTs for all 13 cameras, Apple Log included</li>
+            <li>A Rec.709 version for normal, non-log footage</li>
+            <li>LUTs for Premiere Pro, Final Cut Pro, CapCut and Resolve, in 65-point and 33-point</li>
+            <li>Halation, glow and grain you can turn up or down in Resolve</li>
+            <li>Clean PowerGrades without film texture</li>
+            <li>Install guide and a card that explains every node</li>
           </ul>
-          <div class="tier__cta"><a data-cta="tier" data-product="color-kit" data-value="99" class="btn btn--light btn--block" href="#kit">Get Color Kit &middot; $99</a></div>
+          <div class="tier__cta"><a data-cta="tier" data-product="color-kit" data-value="79" class="btn btn--light btn--block" href="#kit">Get Color Kit &middot; $79</a></div>
         </div>
       </div>
+      <div class="bundle">
+        <h3>Everything Bundle</h3>
+        <div class="bundle__body">
+          <div class="bundle__text">
+            <p>Color Kit, Text Animations and the SFX Collection. $171 if you buy them one by one.</p>
+            <p class="fine">Text Animations are for Premiere Pro only.</p>
+          </div>
+          <a data-cta="bundle" data-product="everything-bundle" data-value="119" class="link" href="#kit">Get everything &middot; $119</a>
+        </div>
+      </div>
+      <p class="fine kit__guarantee">30-day guarantee. If it doesn't work on your footage, reply to your receipt and I'll refund you.</p>
     </div>
   </section>
 
@@ -182,7 +247,7 @@
     <div class="wrap">
       <div class="section__head">
         <h2 id="nodes-title">Every node has a job</h2>
-        <p class="lede">Ten nodes in one straight row. You change the green ones, the orange ones are the film texture, and the locked ones hold the look.</p>
+        <p class="lede">In Resolve, the PowerGrade is ten nodes in one straight row. You change the green ones, the orange ones are the film texture, and the locked ones hold the look.</p>
       </div>
       <ol class="nodes">
         <li class="node node--grey"><i class="chip" aria-hidden="true"></i><b>Camera</b><p>Converts your camera's footage. Locked.</p><svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><path d="M3.25 6.5V4.25a2.75 2.75 0 0 1 5.5 0V6.5"/><rect x="1.5" y="6.5" width="9" height="6.5"/></svg></li>
@@ -220,7 +285,18 @@
         <li>RED Log3G10</li>
         <li>Rec.709 (no log)</li>
       </ul>
-      <p class="fine cams__note">Shooting DJI D-Log M or GoPro Log? Add the camera maker's free Rec.709 LUT first, then use the Rec.709 (no log) version.</p>
+      <p class="fine cams__note">Shooting DJI D-Log M, DJI D-Log2 or GoPro Log? Add the camera maker's free Rec.709 LUT first, then use the Rec.709 (no log) version.</p>
+    </div>
+  </section>
+
+  <!-- MADE BY: one ruled strip, no photo for now -->
+  <section class="madeby" aria-labelledby="made-title">
+    <div class="wrap madeby__in">
+      <h2 id="made-title" class="madeby__h">Made by Ben Aizen</h2>
+      <div class="madeby__body">
+        <p>310K people follow @artzenmedia for editing tips.</p>
+        <a class="link" href="https://www.instagram.com/artzenmedia/">Instagram &middot; @artzenmedia</a>
+      </div>
     </div>
   </section>
 
@@ -230,24 +306,36 @@
       <div><h2 id="faq-title">FAQ</h2></div>
       <div>
         <details open>
-          <summary>PowerGrade or LUTs?</summary>
-          <p>If you edit in DaVinci Resolve, get Color Kit, because you can change every part of the look. If you edit in Premiere Pro, Final Cut Pro or CapCut, the LUTs are all you need.</p>
+          <summary>PowerGrades or LUTs?</summary>
+          <p>Color Kit has both. Use the PowerGrades in DaVinci Resolve, where you can change every part of the look. Use the LUTs in Premiere Pro, Final Cut Pro or CapCut.</p>
         </details>
         <details>
           <summary>Does it work with free DaVinci Resolve?</summary>
-          <p>Yes. Halation, Glow and Grain need Resolve Studio, so on the free version use the Clean PowerGrades.</p>
+          <p>Yes, on Resolve 19 or newer. Halation and grain are Resolve Studio effects, so on the free version use the Clean PowerGrades. Still see a watermark? Delete the Halation and Grain nodes, or use the LUT.</p>
         </details>
         <details>
           <summary>My log footage already looks normal in Premiere, not grey. What do I do?</summary>
-          <p>Premiere is converting your log footage for you. Turn that off first: go to Lumetri Color &gt; Settings &gt; Project and untick "Color Manage Auto Detected Log and Raw Media". Then add the LUT.</p>
+          <p>Premiere is converting your log footage for you. Turn that off first: go to Lumetri Color &gt; Settings &gt; Project and untick "Color Manage Auto Detected Log and Raw Media". In older versions it's called "Auto Detect Log Video Color Space". Then add the LUT.</p>
         </details>
         <details>
           <summary>Do I need to shoot in log?</summary>
-          <p>No. Use the Rec.709 (no log) version on normal footage. Log still gives you the best result.</p>
+          <p>No. Color Kit has a Rec.709 (no log) version for normal footage. Log still gives you the best result.</p>
         </details>
         <details>
           <summary>My camera isn't on the list.</summary>
           <p>In Resolve, right-click the Camera node, untick Lock Node and pick your camera. With LUTs, use the Rec.709 (no log) version after your camera's own conversion LUT.</p>
+        </details>
+        <details>
+          <summary>What do I get after I pay?</summary>
+          <p>A download link in your email straight away. Unzip it and open the Start here PDF.</p>
+        </details>
+        <details>
+          <summary>Can I use it for client work?</summary>
+          <p>Yes, on personal and paid work, client jobs included. Just don't share or resell the files.</p>
+        </details>
+        <details>
+          <summary>What if it doesn't work on my footage?</summary>
+          <p>Reply to your receipt within 30 days and I'll refund you.</p>
         </details>
         <details>
           <summary>Mac or Windows?</summary>
@@ -265,9 +353,9 @@
       </div>
       <div class="close__buy">
         <div class="close__cta" id="finalActions">
-          <a data-cta="final" data-product="color-kit" data-value="99" id="finalBuy" class="btn btn--light btn--block" href="#kit">Get Color Kit &middot; $99</a>
+          <a data-cta="final" data-product="color-kit" data-value="79" id="finalBuy" class="btn btn--light btn--block" href="#kit">Get Color Kit &middot; $79</a>
         </div>
-        <a data-cta="final" data-product="color-kit-luts" data-value="79" class="link close__luts" href="#kit">Just the LUTs &middot; $79</a>
+        <a data-cta="final" data-product="apple-log-kit" data-value="39" class="link close__alt" href="#kit">Apple Log Kit &middot; $39</a>
       </div>
     </div>
   </section>
@@ -288,12 +376,12 @@
 <div class="sbar" id="bar" aria-hidden="true">
   <img class="sbar__thumb" src="/assets/posters/color.jpg" alt="" width="40" height="40">
   <span class="sbar__name">Color Kit</span>
-  <span class="sbar__price">$99</span>
-  <a data-cta="stickybar" data-product="color-kit" data-value="99" class="btn btn--light btn--sm" tabindex="-1" href="#kit">Get Color Kit</a>
+  <span class="sbar__price">$79</span>
+  <a data-cta="stickybar" data-product="color-kit" data-value="79" class="btn btn--light btn--sm" tabindex="-1" href="#kit">Get Color Kit</a>
 </div>
 
 <script src="/assets/am-shop.js?v=22" defer></script>
-<script src="/assets/color/color.js?v=1" defer></script>
+<script src="/assets/color/color.js?v=2" defer></script>
 <!-- LAUNCH: the Cloudflare Web Analytics beacon and the notify bell (join.artzenmedia.com/bell.js, data-source="shop")
      go here, as on /sfx. Left out of the preview. -->
 </body>

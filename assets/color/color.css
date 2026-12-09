@@ -1,23 +1,43 @@
-/* /color/ (Color Kit), page-only parts on top of am-shop.css (9 Dec 2026, preview).
+/* /color/ (Color Kit), page-only parts on top of am-shop.css (9 Dec 2026, preview; rev 2 offer ladder).
    Same Arthouse v4 rules: dark, hairlines, radius 0, weights 400/500, one solid button per view, blue only for the
    playhead and hover. The shared before/after classes (.ba, .ba__line, .ba__knob, .ba__lab) are reused here for
    still images; color.js drives them (the shared /sfx code only touches #ba). */
+#kit { --tier-pad: clamp(24px, 3vw, 40px); }
 
-/* hero: the sub line under the title */
+/* hero: the sub line under the title, the small Apple Log link under the button */
 .hero__sub { margin-top: 20px; font-size: 17px; line-height: 1.45; color: var(--soft); max-width: 32em; }
+.hero__cta { display: grid; justify-items: end; gap: 12px; }
+.hero__alt { font-size: 13px; line-height: 1.4; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 4px; text-decoration-color: var(--line-2); transition: color .3s var(--ease), text-decoration-color .3s var(--ease); }
+.hero__alt:hover { color: var(--blue); text-decoration-color: currentColor; }
+
+/* a text link whose words may wrap on a phone */
+.link--wrap { white-space: normal; line-height: 1.45; padding: 12px 0; text-align: left; }
 
 /* ---------- before and after: two stills, the shared line and handle ---------- */
 .cba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
 .cba { transition: opacity .3s var(--ease); }
 .cba.is-loading { opacity: .72; }
 
-/* the six shots as one ruled row: the active one underlined */
+/* the shots as one ruled row: the active one underlined */
 .pairs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.pairs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pairs button { padding: 0; height: 52px; background: none; border: 0; border-radius: 0; text-align: left; cursor: pointer;
   font: 500 13px/52px var(--font); color: var(--muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
   text-decoration-color: transparent; transition: color .25s var(--ease), text-decoration-color .25s var(--ease); }
 .pairs button:hover { color: var(--blue); }
 .pairs button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--text); }
+
+/* ---------- shot on iPhone: the words on the left, an upright phone-sized frame on the right ---------- */
+.iph { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr auto;
+  grid-template-areas: "head media" ". media" "foot media"; column-gap: clamp(32px, 5vw, 72px); }
+.iph__head { grid-area: head; }
+.iph__head .lede { margin-top: 24px; }
+.iph__media { grid-area: media; }
+.iph__foot { grid-area: foot; }
+.iph__foot .pairs { border-top: 1px solid var(--line); }
+/* phone-sized: 400 px at most, short enough to see whole on a laptop screen, never thumbnail-small on a landscape phone */
+.ba.cba--tall { aspect-ratio: 9 / 16; width: min(100%, 400px); width: min(100%, 400px, max(240px, calc((100svh - 160px) * 9 / 16))); }
 
 /* ---------- try it: camera + file on a ruled bar, the image on a black stage, samples under it ---------- */
 .try__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); }
@@ -49,24 +69,42 @@
 .try__foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 4vw, 64px); align-items: start; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
 .try__ask { font-size: 15px; color: var(--text); }
 .try__print { margin-top: 8px; max-width: 34em; }
-.try__smps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.try__smps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .try__smp { position: relative; display: block; aspect-ratio: 1; padding: 0; overflow: hidden; background: #000; border: 0; border-radius: 0; cursor: pointer; }
 .try__smp img { width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: opacity .25s var(--ease); }
 .try__smp::after { content: ""; position: absolute; inset: 0; border: 1px solid transparent; transition: border-color .25s var(--ease); pointer-events: none; }
 .try__smp:hover img, .try__smp.is-on img { opacity: 1; }
 .try__smp:hover::after { border-color: var(--blue); }
 .try__smp.is-on::after { border-color: var(--text); }
+.try__end { margin-top: 22px; border-top: 1px solid var(--line); }
 
-/* ---------- pick your kit: a two-column ruled table, the button at the foot of the right column ---------- */
+/* ---------- how it works: three ruled rows, the numeral on the left axis, the step on the text axis ---------- */
+.how { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.how li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 72px); align-items: baseline; padding: 26px 0 28px; border-bottom: 1px solid var(--line); }
+.how__n { font-size: clamp(34px, 3.6vw, 56px); line-height: 1; font-weight: 500; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.how p { font-size: 19px; line-height: 1.35; font-weight: 500; letter-spacing: -.02em; max-width: 24em; }
+
+/* ---------- pick your kit: two ruled columns, the bundle as one ruled row under them, the guarantee ---------- */
 .tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
-.tier { display: grid; grid-template-rows: auto 1fr auto; padding: 0 clamp(24px, 3vw, 40px) 28px 0; }
-.tier + .tier { padding: 0 0 28px clamp(24px, 3vw, 40px); border-left: 1px solid var(--line); }
+.tier { display: grid; grid-template-rows: auto 1fr auto; padding-bottom: 28px; }
+.tier--apple { padding-right: var(--tier-pad); }
+.tier--kit { padding-left: var(--tier-pad); border-left: 1px solid var(--line); }
 .tier__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
-.tier__head h3 { font-size: 19px; }
+.tier__name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
+.tier__name h3 { font-size: 19px; }
+.tier__rec { color: var(--soft); }
 .tier__list { list-style: none; margin: 0 0 28px; padding: 0; }
 .tier__list li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--soft); }
 .tier__cta { display: flex; align-items: center; min-height: 52px; }
 .tier__cta .link { line-height: 52px; }
+.bundle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.bundle h3 { font-size: 19px; padding-right: var(--tier-pad); }
+.bundle__body { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; padding-left: var(--tier-pad); }
+.bundle__text { min-width: 0; max-width: 30em; }
+.bundle__text p:first-child { font-size: 15px; line-height: 1.45; color: var(--soft); }
+.bundle__text .fine { margin-top: 4px; }
+.bundle__body .link { flex: none; }
+.kit__guarantee { margin-top: 16px; }
 
 /* ---------- every node has a job: ten ruled rows, a square chip in the node's Resolve colour ---------- */
 .nodes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -84,9 +122,16 @@
 .cams li { padding: 17px 20px 17px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -.015em; }
 .cams__note { margin-top: 18px; max-width: 42em; }
 
-/* ---------- closing buy box: the button, the LUTs link under it ---------- */
+/* ---------- made by: one slim ruled strip (the FAQ's top line closes it) ---------- */
+.madeby { border-top: 1px solid var(--line); padding: clamp(26px, 3vw, 36px) 0; }
+.madeby__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 72px); align-items: center; }
+.madeby__h { font-size: 19px; line-height: 1.2; letter-spacing: -.02em; }
+.madeby__body { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 24px; }
+.madeby__body p { font-size: 15px; color: var(--soft); }
+
+/* ---------- closing buy box: the button, the Apple Log link under it ---------- */
 .close__buy { gap: 4px; }
-.close__luts { justify-self: start; }
+.close__alt { justify-self: start; }
 
 /* one solid button per view: the buy bar steps aside while the kit table is on screen */
 html.is-kit .sbar.show { transform: translateY(101%); }
@@ -96,9 +141,21 @@ html.is-kit .sbar.show { transform: translateY(101%); }
   .cams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
+  .iph { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "media" "foot"; }
+  .iph__media { margin-top: clamp(32px, 6vw, 48px); }
+  .iph__foot { max-width: 400px; }
+  .iph__foot .pairs { border-top: 0; }
+  .how li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; padding: 22px 0 24px; }
+  .how p { font-size: 17px; }
+  /* phones: Color Kit (recommended) first, then the Apple Log Kit, then the bundle */
   .tiers { grid-template-columns: minmax(0, 1fr); }
-  .tier, .tier + .tier { padding: 0 0 28px; border-left: 0; }
-  .tier + .tier { border-top: 1px solid var(--line-2); }
+  .tier--kit { order: -1; padding-left: 0; border-left: 0; }
+  .tier--apple { padding-right: 0; border-top: 1px solid var(--line-2); }
+  .bundle { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 22px 0 10px; }
+  .bundle h3 { padding-right: 0; }
+  .bundle__body { padding-left: 0; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .madeby__in { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .madeby__body { flex-direction: column; align-items: flex-start; }
   .try__foot { grid-template-columns: minmax(0, 1fr); }
   .cams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .node { grid-template-columns: 10px minmax(0, 1fr) 14px; row-gap: 6px; }
@@ -106,10 +163,13 @@ html.is-kit .sbar.show { transform: translateY(101%); }
   .lock { grid-column: 3; grid-row: 1; }
 }
 @media (max-width: 600px) {
+  .hero__cta { justify-items: stretch; }
+  .hero__alt { justify-self: start; }
   .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pairs button:nth-child(-n + 3) { border-bottom: 1px solid var(--line); }
+  .pairs:not(.pairs--3) button:nth-child(-n + 3) { border-bottom: 1px solid var(--line); }
   .try__bar { flex-wrap: wrap; gap: 0 16px; }
   .try__cam { flex: 1 1 auto; gap: 12px; }
+  .try__smps { gap: 6px; }
   .cams li { font-size: 15px; padding-right: 12px; }
   .node b { font-size: 17px; }
 }

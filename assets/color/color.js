@@ -1,7 +1,8 @@
-/* /color/ (Color Kit), page-only behaviour (9 Dec 2026, preview). Runs after am-shop.js, needs nothing else.
-   1. Before and after: drag anywhere on the frame to move the line, log on the left, Color Kit on the right; the row
-      of shot names swaps the pair (each pair loads only when it's hovered or picked).
+/* /color/ (Color Kit), page-only behaviour (9 Dec 2026, preview; rev 2). Runs after am-shop.js, needs nothing else.
+   1. Before and after (Sony, and the upright iPhone frame): drag anywhere on the frame to move the line, log on the
+      left, Color Kit on the right; each row of shot names swaps its pair (a pair loads only when hovered or picked).
    2. Try it on your clip: a still or a video frame, graded in the browser with WebGL2 from the camera's preview LUT.
+      A sample sets its own camera; the link under the tool offers the Apple Log Kit when an Apple Log camera is picked.
       Each LUT is a 17-point 3D LUT packed as a 289x17 PNG: pixel (r + 17*b, g) holds the output for input (r, g, b) / 16.
       Lookup is trilinear by hand (texelFetch, NEAREST): a bilinear r/g lookup in the two b slices, then a mix.
       The values are used as they are (sRGB-encoded in, sRGB-encoded out, no linearising). Nothing is uploaded.
@@ -48,13 +49,16 @@
     });
   }
 
-  /* ================= 1. before and after ================= */
-  var ba = document.getElementById('colorBa');
-  if (ba) (function () {
+  /* ================= 1. before and after (the Sony frame and the upright iPhone frame) =================
+     Each .cba has its own row of shot names (.pairs[data-for=id]); its first pair is in the HTML (lazy), the rest
+     load only when a name is hovered or picked */
+  [].forEach.call(document.querySelectorAll('.cba'), function (ba) {
     var before = ba.querySelector('.ba__before'), after = ba.querySelector('.ba__after');
+    var dir = ba.getAttribute('data-dir'), log = ba.getAttribute('data-log') || 'log footage';
     splitter(ba, ba, ba.querySelector('.ba__knob'));
-    var btns = [].slice.call(document.querySelectorAll('.pairs button')), cache = {}, want = 'lake';
-    function src(n, side) { return '/assets/color/ba/' + n + '-' + side + '.jpg'; }
+    var btns = [].slice.call(document.querySelectorAll('.pairs[data-for="' + ba.id + '"] button')), cache = {}, want = null;
+    btns.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') want = b.getAttribute('data-pair'); });
+    function src(n, side) { return dir + n + '-' + side + '.jpg'; }
     function warm(n) {
       if (!cache[n]) cache[n] = Promise.all([loadImg(src(n, 'before')), loadImg(src(n, 'after'))]).catch(function () {});
       return cache[n];
@@ -69,13 +73,13 @@
         ba.classList.add('is-loading');
         warm(n).then(function () {
           if (want !== n) return;
-          before.src = src(n, 'before'); before.alt = name + ', log footage';
+          before.src = src(n, 'before'); before.alt = name + ', ' + log;
           after.src = src(n, 'after'); after.alt = name + ', with Color Kit';
           ba.classList.remove('is-loading');
         });
       });
     });
-  })();
+  });
 
   /* ================= 2. try it on your clip ================= */
   var tryEl = document.getElementById('try');
@@ -85,7 +89,17 @@
     var cv = document.getElementById('tryCanvas'), sel = document.getElementById('tryCam');
     var input = document.getElementById('tryFile'), pick = document.getElementById('tryPick'), msg = document.getElementById('tryMsg');
     var smps = [].slice.call(document.querySelectorAll('.try__smp'));
-    var W = 0, H = 0, raf = 0, job = 0, started = false;
+    var W = 0, H = 0, raf = 0, job = 0, started = false, cam = sel.value;
+    /* the link under the tool follows the camera: either iPhone Apple Log pick offers the Apple Log Kit */
+    var cta = document.getElementById('tryCta');
+    var ctaBase = cta && { text: cta.textContent, product: cta.getAttribute('data-product'), value: cta.getAttribute('data-value') };
+    function syncCta() {
+      if (!cta) return;
+      var apple = /apple-log/.test(cam);
+      cta.textContent = apple ? cta.getAttribute('data-apple-text') : ctaBase.text;
+      cta.setAttribute('data-product', apple ? cta.getAttribute('data-apple-product') : ctaBase.product);
+      cta.setAttribute('data-value', apple ? cta.getAttribute('data-apple-value') : ctaBase.value);
+    }
     var src2d = document.createElement('canvas'), ctx = src2d.getContext('2d', { willReadFrequently: true });
 
     function say(t) { msg.textContent = t || ''; }
@@ -175,21 +189,27 @@
     addEventListener('resize', layout);
 
     /* ---- the LUT for the picked camera ---- */
-    var luts = {};
+    var luts = {}, held = null;
+    function useLut(img) {
+      held = null;
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tLut);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      lutReady = true; redraw();
+    }
     function setLut(file) {
       var my = (luts[file] = luts[file] || loadImg(BASE + file));
       return my.then(function (img) {
-        if (sel.value !== file) return;
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tLut);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        lutReady = true; redraw();
+        if (cam !== file) return;
+        /* a picture is still loading (a sample that brings its own camera): hold the LUT so both change in the same frame */
+        if (stage.classList.contains('is-busy')) held = img; else useLut(img);
       }, function () { delete luts[file]; say("Can't load that camera. Try again."); });
     }
-    sel.addEventListener('change', function () { setLut(sel.value); });
+    function setCam(file) { cam = file; if (sel.value !== file) sel.value = file; syncCta(); return setLut(file); }
+    sel.addEventListener('change', function () { setCam(sel.value); });
     fetch(BASE + 'cameras.json').then(function (r) { return r.json(); }).then(function (list) {
-      var cur = sel.value; sel.innerHTML = '';
+      sel.innerHTML = '';
       list.forEach(function (c) { var o = document.createElement('option'); o.value = c.file; o.textContent = c.name; sel.appendChild(o); });
-      sel.value = cur;
+      sel.value = cam;
     }).catch(function () {});
 
     /* ---- the picture: downscaled to 2048 px on the long side, kept on a 2D canvas, sent to the GPU as raw bytes ---- */
@@ -227,7 +247,7 @@
         ? frameOf(url).then(function (v) { if (my === job) show(v, v.videoWidth, v.videoHeight); v.remove(); })
         : loadImg(url).then(function (i) { if (my === job) show(i, i.naturalWidth, i.naturalHeight); });
       return p.catch(function () { if (my === job) say("Can't open that file here. Try a JPG or PNG."); })
-        .then(function () { if (my === job) stage.classList.remove('is-busy'); });
+        .then(function () { if (my === job) { stage.classList.remove('is-busy'); if (held) useLut(held); } });
     }
     var blobUrl = null;
     function useFile(f) {
@@ -241,7 +261,8 @@
     function useSample(b) {
       started = true;
       smps.forEach(function (o) { o.classList.toggle('is-on', o === b); });
-      if (sel.value !== SONY) { sel.value = SONY; setLut(SONY); }
+      var want = b.getAttribute('data-cam') || SONY;   /* the Sony stills switch to Sony, the iPhone one to Apple Log 2 */
+      if (cam !== want) setCam(want);
       load(BASE + b.getAttribute('data-src'), false);
     }
 
@@ -262,7 +283,7 @@
     });
 
     /* start with the Sony LUT and the first sample once the section is near */
-    function boot() { setLut(sel.value); if (!started && smps[0]) useSample(smps[0]); }
+    function boot() { setLut(cam); if (!started && smps[0]) useSample(smps[0]); }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); boot(); } }, { rootMargin: '600px 0px' });
       io.observe(tryEl);
