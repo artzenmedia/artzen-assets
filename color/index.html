@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0C0C0C">
+  <meta name="color-scheme" content="dark">
+  <!-- preview only: Pages also sends x-robots-tag noindex on branch builds -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A film look for your footage, made for 13 cameras.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shop.artzenmedia.com/color/">
+  <meta property="og:title" content="Color Kit - Artzen Media">
+  <meta property="og:description" content="A film look for your footage, made for 13 cameras.">
+  <meta property="og:image" content="https://shop.artzenmedia.com/assets/posters/color.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Kit - Artzen Media">
+  <meta name="twitter:description" content="A film look for your footage, made for 13 cameras.">
+  <meta name="twitter:image" content="https://shop.artzenmedia.com/assets/posters/color.jpg">
+  <title>Color Kit - Artzen Media</title>
+  <link rel="stylesheet" href="/assets/am-shop.css?v=22">
+  <link rel="stylesheet" href="/assets/color/color.css?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Inter Tight backs up Helvetica -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+  <!-- LAUNCH: the Meta Pixel (PageView + ViewContent for color-kit) and the checkout click tracking
+       (window.amTrackCheckout) go here, copied from /sfx. Left out of the preview so it doesn't add to the tracking. -->
+</head>
+<body>
+
+<!-- Header (the Arthouse bar): name + timecode left, the shop centred, Home right; the ruler under it is the page's timeline -->
+<header class="top">
+  <div class="top__bar">
+    <div class="top__left">
+      <a class="top__logo" href="https://artzenmedia.com" aria-label="Artzen Media home">Artzen Media</a>
+      <span class="tc-read" aria-hidden="true">00:00:00:00</span>
+    </div>
+    <nav class="nav" aria-label="Shop">
+      <a href="/text/">Text</a>
+      <a href="/sfx/">SFX</a>
+      <a href="/bundle/">Bundle</a>
+    </nav>
+    <div class="top__right">
+      <a class="home" href="https://artzenmedia.com" aria-label="Back to artzenmedia.com"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 8 9 2.5 15.5 8v7.5h-4.3v-4.6H6.8v4.6H2.5Z"/></svg><span>Home</span></a>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"><div class="ruler__track"><div class="ruler__head"><svg viewBox="0 0 520 1300"><path fill="#0099FE" d="M0 0H520V286L280 493V1300H240V493L0 286Z"/></svg></div></div></div>
+</header>
+
+<main>
+  <!-- HERO: the graded lake frame, poster only (no video yet). Upright screens get the tall frame. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true" style="--poster: url(/assets/posters/color.jpg); --poster-tall: url(/assets/posters/color-mobile.jpg)"></div>
+    <div class="wrap hero__in">
+      <p class="meta hero__status">Artzen Media / New</p>
+      <h1 id="hero-title" class="hero__title"><span class="hero__l1">Color Kit</span></h1>
+      <p class="hero__sub">A film look for your footage, made for 13 cameras.</p>
+      <div class="hero__row">
+        <div class="apps">DaVinci Resolve 19+ &middot; Premiere Pro &middot; Final Cut Pro &middot; CapCut</div>
+        <p>Drop it on your log footage and it looks like film.</p>
+        <div class="hero__buy" id="heroActions">
+          <p class="hero__price"><b>$99</b></p>
+          <!-- placeholder: the Polar checkout link replaces #kit at launch -->
+          <a data-cta="hero" data-product="color-kit" data-value="99" id="heroBuy" class="btn btn--light" href="#kit">Get Color Kit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE KIT IN NUMBERS -->
+  <section class="wrap" aria-label="The kit in numbers"><div class="nums">
+    <div><b>13</b><span class="meta">Cameras</span></div>
+    <div><b>26</b><span class="meta">PowerGrades</span></div>
+    <div><b>26</b><span class="meta">LUTs</span></div>
+    <div><b>10</b><span class="meta">Labelled nodes</span></div>
+  </div></section>
+
+  <!-- BEFORE AND AFTER: drag anywhere on the frame; log on the left of the line, Color Kit on the right -->
+  <section class="section" id="compare" aria-labelledby="ba-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="ba-title">Before and after</h2>
+        <p class="lede">Straight out of the camera, then one click. Everything here was shot on Sony S-Log3.</p>
+      </div>
+      <div class="ba cba" id="colorBa">
+        <img class="ba__before" src="/assets/color/ba/lake-before.jpg" alt="Lake, log footage" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
+        <img class="ba__after" src="/assets/color/ba/lake-after.jpg" alt="Lake, with Color Kit" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
+        <span class="meta ba__lab ba__lab--b">Log</span>
+        <span class="meta ba__lab ba__lab--a">Color Kit</span>
+        <span class="ba__line" aria-hidden="true"></span>
+        <span class="ba__knob" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4"/></svg></span>
+      </div>
+      <div class="pairs" aria-label="Shots">
+        <button type="button" data-pair="lake" aria-pressed="true">Lake</button>
+        <button type="button" data-pair="beach" aria-pressed="false">Beach</button>
+        <button type="button" data-pair="tree" aria-pressed="false">Tree</button>
+        <button type="button" data-pair="scooter" aria-pressed="false">Scooter</button>
+        <button type="button" data-pair="crossing" aria-pressed="false">Crossing</button>
+        <button type="button" data-pair="van" aria-pressed="false">Van</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRY IT: all in the browser (WebGL2). Each camera's preview LUT is a 17-point cube packed as a 289x17 PNG. -->
+  <section class="section section--line" id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="try-title">Try it on your clip</h2>
+        <p class="lede">Drop in a still from your log footage, pick your camera and drag the line. It all runs in your browser, so nothing gets uploaded.</p>
+      </div>
+      <div class="try">
+        <div class="try__bar">
+          <label class="try__cam"><span class="meta">Camera</span><select id="tryCam"><option value="lut17-sony-s-log3.png">Sony S-Log3</option></select></label>
+          <button class="link" type="button" id="tryPick">Choose a file</button>
+          <input type="file" id="tryFile" class="try__file" accept="image/jpeg,image/png,image/tiff,image/heic,image/heif,video/mp4,video/quicktime,.jpg,.jpeg,.png,.tif,.tiff,.heic,.heif,.mp4,.mov,.m4v" tabindex="-1" aria-hidden="true">
+        </div>
+        <div class="try__stage is-empty" id="tryStage">
+          <div class="try__frame">
+            <canvas id="tryCanvas" width="16" height="9" aria-label="Your image, original on the left of the line and Color Kit on the right"></canvas>
+            <span class="meta ba__lab ba__lab--b">Original</span>
+            <span class="meta ba__lab ba__lab--a">Color Kit</span>
+            <span class="ba__line" aria-hidden="true"></span>
+            <span class="ba__knob" role="slider" tabindex="0" aria-label="Original and Color Kit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4"/></svg></span>
+          </div>
+          <p class="meta try__drop">Drop a still or a clip here</p>
+        </div>
+        <p class="fine try__msg" id="tryMsg" role="status" aria-live="polite"></p>
+        <div class="try__foot">
+          <div>
+            <p class="try__ask">No footage on hand? Try one of mine.</p>
+            <p class="fine try__print">This is a lighter preview of the color. Halation, glow and grain only show up in Resolve.</p>
+          </div>
+          <div class="try__smps">
+            <button type="button" class="try__smp" data-src="sample-slog3-beach.jpg" aria-label="Sample: beach"><img src="/assets/color/try/thumb-beach.jpg" alt="" width="360" height="203" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-slog3-nz_lake.jpg" aria-label="Sample: lake"><img src="/assets/color/try/thumb-nz_lake.jpg" alt="" width="360" height="203" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-slog3-greenA.jpg" aria-label="Sample: green"><img src="/assets/color/try/thumb-greenA.jpg" alt="" width="203" height="360" loading="lazy" draggable="false"></button>
+            <button type="button" class="try__smp" data-src="sample-slog3-face.jpg" aria-label="Sample: face"><img src="/assets/color/try/thumb-face.jpg" alt="" width="203" height="360" loading="lazy" draggable="false"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PICK YOUR KIT: two ruled columns -->
+  <section class="section section--line" id="kit" aria-labelledby="kit-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="kit-title">Pick your kit</h2>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier__head"><h3>Color Kit LUTs</h3><p class="price__amt"><b>$79</b></p></div>
+          <ul class="tier__list">
+            <li>13 LUTs, one per camera, for Premiere Pro, Final Cut Pro, CapCut and Resolve</li>
+            <li>65-point LUTs for the best quality, plus 33-point ones for CapCut and phone apps</li>
+            <li>Install guide (PDF)</li>
+          </ul>
+          <div class="tier__cta"><a data-cta="tier" data-product="color-kit-luts" data-value="79" class="link" href="#kit">Just the LUTs &middot; $79</a></div>
+        </div>
+        <div class="tier">
+          <div class="tier__head"><h3>Color Kit</h3><p class="price__amt"><b>$99</b></p></div>
+          <ul class="tier__list">
+            <li>Everything in the LUTs</li>
+            <li>13 PowerGrades for DaVinci Resolve, one per camera</li>
+            <li>13 Clean PowerGrades: the same color without film texture</li>
+            <li>Halation, glow and grain you can turn up or down</li>
+            <li>Film-style Saturation and a Skin Fix node</li>
+            <li>A one-page card that explains every node</li>
+          </ul>
+          <div class="tier__cta"><a data-cta="tier" data-product="color-kit" data-value="99" class="btn btn--light btn--block" href="#kit">Get Color Kit &middot; $99</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERY NODE HAS A JOB: the PowerGrade's ten nodes, in order, as ruled rows -->
+  <section class="section section--line" aria-labelledby="nodes-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="nodes-title">Every node has a job</h2>
+        <p class="lede">Ten nodes in one straight row. You change the green ones, the orange ones are the film texture, and the locked ones hold the look.</p>
+      </div>
+      <ol class="nodes">
+        <li class="node node--grey"><i class="chip" aria-hidden="true"></i><b>Camera</b><p>Converts your camera's footage. Locked.</p><svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><path d="M3.25 6.5V4.25a2.75 2.75 0 0 1 5.5 0V6.5"/><rect x="1.5" y="6.5" width="9" height="6.5"/></svg></li>
+        <li class="node node--green"><i class="chip" aria-hidden="true"></i><b>Exposure</b><p>Brighter or darker.</p></li>
+        <li class="node node--green"><i class="chip" aria-hidden="true"></i><b>White Bal</b><p>Warmer, cooler, greener or pinker.</p></li>
+        <li class="node node--grey"><i class="chip" aria-hidden="true"></i><b>Look</b><p>The Color Kit color. Locked.</p><svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><path d="M3.25 6.5V4.25a2.75 2.75 0 0 1 5.5 0V6.5"/><rect x="1.5" y="6.5" width="9" height="6.5"/></svg></li>
+        <li class="node node--green"><i class="chip" aria-hidden="true"></i><b>Saturation</b><p>Richer color, the way film does it. Den makes it denser.</p></li>
+        <li class="node node--green"><i class="chip" aria-hidden="true"></i><b>Skin Fix</b><p>Pulls yellow or red skin back to a natural tone. Off until you need it.</p></li>
+        <li class="node node--orange"><i class="chip" aria-hidden="true"></i><b>Halation</b><p>The red glow film gets around bright edges.</p></li>
+        <li class="node node--orange"><i class="chip" aria-hidden="true"></i><b>Glow</b><p>A soft glow on the highlights.</p></li>
+        <li class="node node--grey"><i class="chip" aria-hidden="true"></i><b>Film Print</b><p>Film contrast, then normal Rec.709 for your screen. Locked.</p><svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><path d="M3.25 6.5V4.25a2.75 2.75 0 0 1 5.5 0V6.5"/><rect x="1.5" y="6.5" width="9" height="6.5"/></svg></li>
+        <li class="node node--orange"><i class="chip" aria-hidden="true"></i><b>Grain</b><p>Film grain.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MADE FOR YOUR CAMERA: the 13 versions -->
+  <section class="section section--line" aria-labelledby="cams-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="cams-title">Made for your camera</h2>
+      </div>
+      <ul class="cams">
+        <li>Sony S-Log3</li>
+        <li>Canon Log 3</li>
+        <li>Panasonic V-Log</li>
+        <li>Fujifilm F-Log2</li>
+        <li>Fujifilm F-Log</li>
+        <li>Nikon N-Log</li>
+        <li>DJI D-Log</li>
+        <li>iPhone 15-16 Pro Apple Log</li>
+        <li>iPhone 17 Pro Apple Log 2</li>
+        <li>Blackmagic Film Gen 5</li>
+        <li>ARRI LogC3</li>
+        <li>RED Log3G10</li>
+        <li>Rec.709 (no log)</li>
+      </ul>
+      <p class="fine cams__note">Shooting DJI D-Log M or GoPro Log? Add the camera maker's free Rec.709 LUT first, then use the Rec.709 (no log) version.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--line" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div><h2 id="faq-title">FAQ</h2></div>
+      <div>
+        <details open>
+          <summary>PowerGrade or LUTs?</summary>
+          <p>If you edit in DaVinci Resolve, get Color Kit, because you can change every part of the look. If you edit in Premiere Pro, Final Cut Pro or CapCut, the LUTs are all you need.</p>
+        </details>
+        <details>
+          <summary>Does it work with free DaVinci Resolve?</summary>
+          <p>Yes. Halation, Glow and Grain need Resolve Studio, so on the free version use the Clean PowerGrades.</p>
+        </details>
+        <details>
+          <summary>My log footage already looks normal in Premiere, not grey. What do I do?</summary>
+          <p>Premiere is converting your log footage for you. Turn that off first: go to Lumetri Color &gt; Settings &gt; Project and untick "Color Manage Auto Detected Log and Raw Media". Then add the LUT.</p>
+        </details>
+        <details>
+          <summary>Do I need to shoot in log?</summary>
+          <p>No. Use the Rec.709 (no log) version on normal footage. Log still gives you the best result.</p>
+        </details>
+        <details>
+          <summary>My camera isn't on the list.</summary>
+          <p>In Resolve, right-click the Camera node, untick Lock Node and pick your camera. With LUTs, use the Rec.709 (no log) version after your camera's own conversion LUT.</p>
+        </details>
+        <details>
+          <summary>Mac or Windows?</summary>
+          <p>Both. It's just files.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA: the line on the axis, the buy box beside it -->
+  <section class="close" aria-labelledby="final-title">
+    <div class="wrap">
+      <div>
+        <h2 id="final-title">Give your next edit the film look.</h2>
+      </div>
+      <div class="close__buy">
+        <div class="close__cta" id="finalActions">
+          <a data-cta="final" data-product="color-kit" data-value="99" id="finalBuy" class="btn btn--light btn--block" href="#kit">Get Color Kit &middot; $99</a>
+        </div>
+        <a data-cta="final" data-product="color-kit-luts" data-value="79" class="link close__luts" href="#kit">Just the LUTs &middot; $79</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__cols">
+    <div><p class="fh">Shop</p><a href="/text/">Text Animations</a><a href="/sfx/">SFX Collection</a><a href="/bundle/">The bundle</a></div>
+    <div><p class="fh">Support</p><a href="#faq">Questions</a><a href="mailto:hello@artzenmedia.com">hello@artzenmedia.com</a></div>
+    <div><p class="fh">Artzen Media</p><a href="https://www.instagram.com/artzenmedia/">Instagram</a><a href="https://artzenmedia.com">artzenmedia.com</a></div>
+    <div><p class="fh">Legal</p><a href="/tac">Terms and Conditions</a><a href="/privacy">Privacy Policy</a></div>
+  </div>
+  <div class="foot__mark" aria-hidden="true"><span>Artzen Media</span></div>
+  <div class="foot__base"><span>&copy; 2026 Artzen Media</span><span>Made by an editor</span></div>
+</footer>
+
+<!-- Buy bar: a strip along the bottom once the hero has scrolled away, gone again at the kit table and the closing buy box -->
+<div class="sbar" id="bar" aria-hidden="true">
+  <img class="sbar__thumb" src="/assets/posters/color.jpg" alt="" width="40" height="40">
+  <span class="sbar__name">Color Kit</span>
+  <span class="sbar__price">$99</span>
+  <a data-cta="stickybar" data-product="color-kit" data-value="99" class="btn btn--light btn--sm" tabindex="-1" href="#kit">Get Color Kit</a>
+</div>
+
+<script src="/assets/am-shop.js?v=22" defer></script>
+<script src="/assets/color/color.js?v=1" defer></script>
+<!-- LAUNCH: the Cloudflare Web Analytics beacon and the notify bell (join.artzenmedia.com/bell.js, data-source="shop")
+     go here, as on /sfx. Left out of the preview. -->
+</body>
+</html>

@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Sony S-Log3",
+  "file": "lut17-sony-s-log3.png"
+ },
+ {
+  "name": "Canon Log 3",
+  "file": "lut17-canon-log-3.png"
+ },
+ {
+  "name": "Panasonic V-Log",
+  "file": "lut17-panasonic-v-log.png"
+ },
+ {
+  "name": "Fujifilm F-Log2",
+  "file": "lut17-fujifilm-f-log2.png"
+ },
+ {
+  "name": "Fujifilm F-Log",
+  "file": "lut17-fujifilm-f-log.png"
+ },
+ {
+  "name": "Nikon N-Log",
+  "file": "lut17-nikon-n-log.png"
+ },
+ {
+  "name": "DJI D-Log",
+  "file": "lut17-dji-d-log.png"
+ },
+ {
+  "name": "iPhone 15-16 Pro Apple Log",
+  "file": "lut17-iphone-15-16-pro-apple-log.png"
+ },
+ {
+  "name": "iPhone 17 Pro Apple Log 2",
+  "file": "lut17-iphone-17-pro-apple-log-2.png"
+ },
+ {
+  "name": "Blackmagic Film Gen 5",
+  "file": "lut17-blackmagic-film-gen-5.png"
+ },
+ {
+  "name": "ARRI LogC3",
+  "file": "lut17-arri-logc3.png"
+ },
+ {
+  "name": "RED Log3G10",
+  "file": "lut17-red-log3g10.png"
+ },
+ {
+  "name": "Rec.709 (no log)",
+  "file": "lut17-rec709-no-log.png"
+ }
+]

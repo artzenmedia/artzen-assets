@@ -1,0 +1,115 @@
+/* /color/ (Color Kit), page-only parts on top of am-shop.css (9 Dec 2026, preview).
+   Same Arthouse v4 rules: dark, hairlines, radius 0, weights 400/500, one solid button per view, blue only for the
+   playhead and hover. The shared before/after classes (.ba, .ba__line, .ba__knob, .ba__lab) are reused here for
+   still images; color.js drives them (the shared /sfx code only touches #ba). */
+
+/* hero: the sub line under the title */
+.hero__sub { margin-top: 20px; font-size: 17px; line-height: 1.45; color: var(--soft); max-width: 32em; }
+
+/* ---------- before and after: two stills, the shared line and handle ---------- */
+.cba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
+.cba { transition: opacity .3s var(--ease); }
+.cba.is-loading { opacity: .72; }
+
+/* the six shots as one ruled row: the active one underlined */
+.pairs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.pairs button { padding: 0; height: 52px; background: none; border: 0; border-radius: 0; text-align: left; cursor: pointer;
+  font: 500 13px/52px var(--font); color: var(--muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  text-decoration-color: transparent; transition: color .25s var(--ease), text-decoration-color .25s var(--ease); }
+.pairs button:hover { color: var(--blue); }
+.pairs button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--text); }
+
+/* ---------- try it: camera + file on a ruled bar, the image on a black stage, samples under it ---------- */
+.try__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); }
+.try__cam { display: flex; align-items: center; gap: 16px; min-width: 0; height: 52px; }
+.try__cam select {
+  -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; height: 40px; padding: 0 26px 0 0; margin: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23F2F1ED' stroke-width='1.3'/%3E%3C/svg%3E") 100% 50% / 12px 12px no-repeat;
+  border: 0; border-radius: 0; color: var(--text); font: 500 15px/40px var(--font); letter-spacing: -.01em; cursor: pointer;
+  text-overflow: ellipsis; transition: color .25s var(--ease);
+}
+.try__cam select:hover { color: var(--blue); }
+.try__cam select option { background: var(--tile); color: var(--text); }
+.try__file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.try__stage { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+  cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.try__frame { position: relative; width: 100%; height: 100%; --pos: 50%; }
+.try__frame canvas { display: block; width: 100%; height: 100%; }
+.try__drop { position: absolute; inset: 0; display: none; place-items: center; margin: 0; color: var(--soft); background: rgba(12, 12, 12, .78); pointer-events: none; }
+.try__stage.is-empty { cursor: default; }
+.try__stage.is-empty .try__frame { visibility: hidden; }
+.try__stage.is-empty .try__drop, .try__stage.is-over .try__drop { display: grid; }
+.try__stage.is-over { outline: 1px solid var(--text); outline-offset: -1px; }
+.try__stage.is-busy .try__frame { opacity: .6; transition: opacity .2s var(--ease); }
+.try__msg { min-height: 0; }
+.try__msg:not(:empty) { padding-top: 12px; color: var(--soft); }
+.try__vid { position: fixed; left: -9999px; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+
+.try__foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 4vw, 64px); align-items: start; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.try__ask { font-size: 15px; color: var(--text); }
+.try__print { margin-top: 8px; max-width: 34em; }
+.try__smps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.try__smp { position: relative; display: block; aspect-ratio: 1; padding: 0; overflow: hidden; background: #000; border: 0; border-radius: 0; cursor: pointer; }
+.try__smp img { width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: opacity .25s var(--ease); }
+.try__smp::after { content: ""; position: absolute; inset: 0; border: 1px solid transparent; transition: border-color .25s var(--ease); pointer-events: none; }
+.try__smp:hover img, .try__smp.is-on img { opacity: 1; }
+.try__smp:hover::after { border-color: var(--blue); }
+.try__smp.is-on::after { border-color: var(--text); }
+
+/* ---------- pick your kit: a two-column ruled table, the button at the foot of the right column ---------- */
+.tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
+.tier { display: grid; grid-template-rows: auto 1fr auto; padding: 0 clamp(24px, 3vw, 40px) 28px 0; }
+.tier + .tier { padding: 0 0 28px clamp(24px, 3vw, 40px); border-left: 1px solid var(--line); }
+.tier__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
+.tier__head h3 { font-size: 19px; }
+.tier__list { list-style: none; margin: 0 0 28px; padding: 0; }
+.tier__list li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--soft); }
+.tier__cta { display: flex; align-items: center; min-height: 52px; }
+.tier__cta .link { line-height: 52px; }
+
+/* ---------- every node has a job: ten ruled rows, a square chip in the node's Resolve colour ---------- */
+.nodes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.node { display: grid; grid-template-columns: 10px minmax(0, 180px) minmax(0, 1fr) 14px; align-items: baseline; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.node b { font-size: 19px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
+.node p { color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 40em; }
+.chip { display: block; width: 10px; height: 10px; align-self: center; background: var(--chip); }
+.node--green { --chip: #4CAF50; }
+.node--orange { --chip: #EC8C28; }
+.node--grey { --chip: #78787E; }
+.lock { grid-column: 4; width: 12px; height: 14px; align-self: center; fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linecap: square; }
+
+/* ---------- made for your camera: the 13 versions as a ruled grid ---------- */
+.cams { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.cams li { padding: 17px 20px 17px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -.015em; }
+.cams__note { margin-top: 18px; max-width: 42em; }
+
+/* ---------- closing buy box: the button, the LUTs link under it ---------- */
+.close__buy { gap: 4px; }
+.close__luts { justify-self: start; }
+
+/* one solid button per view: the buy bar steps aside while the kit table is on screen */
+html.is-kit .sbar.show { transform: translateY(101%); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1080px) {
+  .cams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .tiers { grid-template-columns: minmax(0, 1fr); }
+  .tier, .tier + .tier { padding: 0 0 28px; border-left: 0; }
+  .tier + .tier { border-top: 1px solid var(--line-2); }
+  .try__foot { grid-template-columns: minmax(0, 1fr); }
+  .cams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .node { grid-template-columns: 10px minmax(0, 1fr) 14px; row-gap: 6px; }
+  .node p { grid-column: 2 / 4; grid-row: 2; }
+  .lock { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 600px) {
+  .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pairs button:nth-child(-n + 3) { border-bottom: 1px solid var(--line); }
+  .try__bar { flex-wrap: wrap; gap: 0 16px; }
+  .try__cam { flex: 1 1 auto; gap: 12px; }
+  .cams li { font-size: 15px; padding-right: 12px; }
+  .node b { font-size: 17px; }
+}
