@@ -211,6 +211,15 @@
       else vid.pause();
     }
 
+    /* Cloudflare Pages answers a range request with the whole file (200, not 206), and Safari's MP4 player (Mac
+       and iPhone) stalls on that after the first bytes. So each file is fetched once in full and played from
+       memory; if the fetch fails, the plain URL is tried. */
+    function source(f, done) {
+      if (f.url) return done(f.url);
+      if (!window.fetch || !window.URL || !URL.createObjectURL) return done(f.src);
+      fetch(f.src).then(function (r) { if (!r.ok) throw r.status; return r.blob(); })
+        .then(function (b) { f.url = URL.createObjectURL(b); done(f.url); }, function () { done(f.src); });
+    }
     /* the wide file, or the tall one on upright screens; swapped (same time, same line) if that changes */
     function pick() {
       var f = upright.matches ? FILES.tall : FILES.wide;
@@ -220,9 +229,14 @@
       hero.classList.remove('is-on'); hero.classList.add('is-empty');
       if (!touched && played) sp.set(f.rest);
       vid.muted = true;
-      vid.src = f.src;
-      if (t) vid.addEventListener('loadedmetadata', function () { try { vid.currentTime = t; } catch (e) {} }, { once: true });
-      size(); sync();
+      /* drop the old file first, so none of its frames paint with the new file's layout while this one loads */
+      if (vid.getAttribute('src')) { vid.removeAttribute('src'); vid.load(); }
+      size();
+      source(f, function (url) {
+        if (file !== f) return;                                     /* swapped again while it loaded */
+        if (t) vid.addEventListener('loadedmetadata', function () { try { vid.currentTime = t; } catch (e) {} }, { once: true });
+        vid.src = url; sync();
+      });
     }
 
     vid.addEventListener('loadeddata', function () { size(); draw(); });
