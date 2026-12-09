@@ -240,7 +240,7 @@
   (function () {
     var ba = document.getElementById('ba'); if (!ba) return;
     var before = ba.querySelector('.ba__before'), after = ba.querySelector('.ba__after'), knob = ba.querySelector('.ba__knob');
-    var pos = 50, drag = null, live = false, side = null, started = false;
+    var pos = 50, drag = null, live = false, armed = false, side = null, started = false;
     function play() { if (started) return; started = true; [before, after].forEach(function (v) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
     function sound() {
       if (!live) { before.muted = after.muted = true; return; }
@@ -251,10 +251,23 @@
     function set(p) { pos = Math.max(0, Math.min(100, p)); ba.style.setProperty('--pos', pos + '%'); knob.setAttribute('aria-valuenow', String(Math.round(pos))); sound(); }
     function at(e) { var r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
     function sync() { var t = (side === 'after' ? after : before).currentTime; before.currentTime = after.currentTime = t; [before, after].forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
-    knob.addEventListener('pointerdown', function (e) { e.stopPropagation(); drag = e.pointerId; play(); if (!live) { live = true; ba.classList.add('is-live'); } try { ba.setPointerCapture(e.pointerId); } catch (x) {} sync(); at(e); });
+    knob.addEventListener('pointerdown', function (e) {
+      e.stopPropagation(); drag = e.pointerId; play(); try { ba.setPointerCapture(e.pointerId); } catch (x) {}
+      /* a finger touching down is not yet a tap to the browser: unmuting now would freeze the clip, so the
+         drag plays muted and the sound comes on when the finger lifts */
+      if (!live) { if (e.pointerType === 'touch') armed = true; else { live = true; ba.classList.add('is-live'); } }
+      if (live) sync(); at(e);
+    });
     ba.addEventListener('pointerdown', function (e) { drag = e.pointerId; play(); try { ba.setPointerCapture(e.pointerId); } catch (x) {} if (live) sync(); at(e); });
     ba.addEventListener('pointermove', function (e) { if (drag === e.pointerId) at(e); });
-    ['pointerup', 'pointercancel'].forEach(function (t) { ba.addEventListener(t, function () { drag = null; }); });
+    ba.addEventListener('pointercancel', function () { drag = null; armed = false; });
+    ba.addEventListener('pointerup', function () {
+      drag = null;
+      if (armed) { armed = false; live = true; ba.classList.add('is-live'); side = null; sound(); }
+      if (!live) return;
+      /* if a browser still paused a clip on unmute, the lift is a real tap: start it again */
+      [before, after].forEach(function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+    });
     /* the two cuts drift apart a little while they loop; pull the silent one back to the one you hear */
     [before, after].forEach(function (v) { v.addEventListener('timeupdate', function () {
       var lead = side === 'after' ? after : before, other = lead === after ? before : after;
@@ -266,7 +279,7 @@
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) return;
-      drag = null; live = false; started = false; side = null; ba.classList.remove('is-live');
+      drag = null; live = false; armed = false; started = false; side = null; ba.classList.remove('is-live');
       [before, after].forEach(function (v) { v.muted = true; try { v.pause(); v.currentTime = 0; } catch (x) {} });
       set(50);
     }, { rootMargin: '-60px 0px' }).observe(ba);
