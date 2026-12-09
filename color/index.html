@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://shop.artzenmedia.com/assets/posters/color.jpg">
   <title>Color Kit - Artzen Media</title>
   <link rel="stylesheet" href="/assets/am-shop.css?v=22">
-  <link rel="stylesheet" href="/assets/color/color.css?v=2">
+  <link rel="stylesheet" href="/assets/color/color.css?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Inter Tight backs up Helvetica -->
@@ -54,9 +54,19 @@
 <!-- Every buy link is a #kit placeholder until launch: the Polar checkout links replace the hrefs then.
      data-product: color-kit ($79), apple-log-kit ($39), everything-bundle ($119). -->
 <main>
-  <!-- HERO: the graded lake frame, poster only (no video yet). Upright screens get the tall frame. -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media" aria-hidden="true" style="--poster: url(/assets/posters/color.jpg); --poster-tall: url(/assets/posters/color-mobile.jpg)"></div>
+  <!-- HERO: Ben's own Sony S-Log3 footage moving, Color Kit on the left of the line, the same frame in log on the right.
+       color.js gives the video one side-by-side file (wide, or tall on upright screens) and paints both halves on the
+       canvas; the graded first frame is the backdrop, so a blocked video (or no script) still shows the colour.
+       No data-autoplay or .hero__v here: the shared player must not touch this video. -->
+  <section class="hero hero--ck" aria-labelledby="hero-title">
+    <div class="hero__media ckh is-empty" id="ckHero" style="--poster: url(/assets/color/hero/ck-hero-wide.jpg); --poster-tall: url(/assets/color/hero/ck-hero-tall.jpg)">
+      <video class="ckh__v" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+      <canvas class="ckh__cv" aria-hidden="true"></canvas>
+      <span class="ba__line ckh__line" aria-hidden="true"></span>
+      <span class="meta ba__lab ckh__lab ckh__lab--ck" aria-hidden="true">Color Kit</span>
+      <span class="meta ba__lab ckh__lab ckh__lab--log" aria-hidden="true">Log</span>
+      <span class="ba__knob ckh__knob" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4"/></svg></span>
+    </div>
     <div class="wrap hero__in">
       <p class="meta hero__status">Artzen Media / New</p>
       <h1 id="hero-title" class="hero__title"><span class="hero__l1">Color Kit</span></h1>
@@ -91,16 +101,16 @@
         <p class="lede">Straight out of the camera, then one click. Everything here was shot on Sony S-Log3.</p>
       </div>
       <div class="ba cba" id="colorBa" data-dir="/assets/color/ba/" data-log="log footage">
-        <img class="ba__before" src="/assets/color/ba/lake-before.jpg" alt="Lake, log footage" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
-        <img class="ba__after" src="/assets/color/ba/lake-after.jpg" alt="Lake, with Color Kit" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
+        <img class="ba__before" src="/assets/color/ba/beach-before.jpg" alt="Beach, log footage" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
+        <img class="ba__after" src="/assets/color/ba/beach-after.jpg" alt="Beach, with Color Kit" width="1920" height="1080" loading="lazy" decoding="async" draggable="false">
         <span class="meta ba__lab ba__lab--b">Log</span>
         <span class="meta ba__lab ba__lab--a">Color Kit</span>
         <span class="ba__line" aria-hidden="true"></span>
         <span class="ba__knob" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4"/></svg></span>
       </div>
       <div class="pairs" data-for="colorBa" aria-label="Shots">
-        <button type="button" data-pair="lake" aria-pressed="true">Lake</button>
-        <button type="button" data-pair="beach" aria-pressed="false">Beach</button>
+        <button type="button" data-pair="lake" aria-pressed="false">Lake</button>
+        <button type="button" data-pair="beach" aria-pressed="true">Beach</button>
         <button type="button" data-pair="tree" aria-pressed="false">Tree</button>
         <button type="button" data-pair="scooter" aria-pressed="false">Scooter</button>
         <button type="button" data-pair="crossing" aria-pressed="false">Crossing</button>
@@ -381,7 +391,7 @@
 </div>
 
 <script src="/assets/am-shop.js?v=22" defer></script>
-<script src="/assets/color/color.js?v=2" defer></script>
+<script src="/assets/color/color.js?v=3" defer></script>
 <!-- LAUNCH: the Cloudflare Web Analytics beacon and the notify bell (join.artzenmedia.com/bell.js, data-source="shop")
      go here, as on /sfx. Left out of the preview. -->
 </body>

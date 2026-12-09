@@ -1,10 +1,44 @@
-/* /color/ (Color Kit), page-only parts on top of am-shop.css (9 Dec 2026, preview; rev 2 offer ladder).
+/* /color/ (Color Kit), page-only parts on top of am-shop.css (9 Dec 2026, preview; rev 3 moving hero).
    Same Arthouse v4 rules: dark, hairlines, radius 0, weights 400/500, one solid button per view, blue only for the
    playhead and hover. The shared before/after classes (.ba, .ba__line, .ba__knob, .ba__lab) are reused here for
-   still images; color.js drives them (the shared /sfx code only touches #ba). */
+   still images and the hero; color.js drives them (the shared /sfx code only touches #ba). */
 #kit { --tier-pad: clamp(24px, 3vw, 40px); }
 
-/* hero: the sub line under the title, the small Apple Log link under the button */
+/* ---------- hero: Ben's footage fills the hero, bright. Color Kit on the left of the line, log on the right.
+   Layers inside the media box: the video (it only feeds the canvas), the graded first frame over it (::before, the
+   same backdrop the box itself shows without a script), the canvas, the line, the labels, the handle. On wide screens
+   the only shade is a fade under the words (it grows with them); upright screens give the footage its own slot with
+   the words on the page colour under it. ---------- */
+.hero--ck { justify-content: flex-end; }
+.hero--ck .hero__media { position: absolute; inset: 0; z-index: -1; flex: none; margin: 0;
+  cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.hero--ck .hero__media.is-empty { cursor: default; }
+.hero--ck .hero__media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: inherit; pointer-events: none; }
+.hero--ck .hero__media::after { z-index: 4; background: none; }
+.ckh__v { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ckh__cv { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; pointer-events: none; }
+.ckh__line { z-index: 3; left: var(--cut, var(--pos)); bottom: var(--line-end, 0); }
+.ckh__lab { z-index: 5; }
+.ckh__lab--ck { left: var(--edge); }
+.ckh__lab--log { right: var(--edge); }
+.ckh__knob { z-index: 6; top: var(--knob-y, 42%); }
+.ckh.is-live .ckh__knob { background: #F2F1ED; color: #0C0C0C; }
+/* nothing but the backdrop until a real frame is on the canvas; then it all fades in (the first frame equals the backdrop) */
+.ckh__cv, .ckh__line, .ckh__lab, .ckh__knob { opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s .4s; }
+.ckh.is-on .ckh__cv, .ckh.is-on .ckh__line, .ckh.is-on .ckh__lab, .ckh.is-on .ckh__knob { opacity: 1; visibility: visible; transition: opacity .4s var(--ease), visibility 0s; }
+.ckh.is-on .ckh__lab { transition: opacity .2s var(--ease), visibility 0s; }
+.ckh.is-on .ckh__lab.is-off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .ckh__cv, .ckh__line, .ckh__lab, .ckh__knob, .ckh.is-on .ckh__lab { transition: none !important; } }
+/* the words: drags pass through the empty parts to the footage; the text, the links and the button stay live */
+.hero--ck .hero__in { pointer-events: none; }
+.hero--ck .hero__in :is(a, button, .hero__status, .hero__title, .hero__sub, .apps, .hero__row > p, .hero__price) { pointer-events: auto; }
+.hero--ck :is(.hero__status, .hero__title, .hero__sub) { width: fit-content; }
+.hero--ck :is(.apps, .hero__row > p) { justify-self: start; }
+/* the fade under the words: clear above them, darkest behind the small print */
+.hero--ck .hero__in::before { content: ""; position: absolute; z-index: -1; top: -140px; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); pointer-events: none;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0) 0, rgba(12, 12, 12, .5) 180px, rgba(12, 12, 12, .82) 100%); }
+
+/* hero words: the sub line under the title, the small Apple Log link under the button */
 .hero__sub { margin-top: 20px; font-size: 17px; line-height: 1.45; color: var(--soft); max-width: 32em; }
 .hero__cta { display: grid; justify-items: end; gap: 12px; }
 .hero__alt { font-size: 13px; line-height: 1.4; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px;
@@ -162,6 +196,28 @@ html.is-kit .sbar.show { transform: translateY(101%); }
   .node p { grid-column: 2 / 4; grid-row: 2; }
   .lock { grid-column: 3; grid-row: 1; }
 }
+/* upright screens: the footage gets its own full-bleed slot, 4:5 at most, shorter when the screen is short so the
+   price and the button stay on the first screen; the words sit on the page colour under it */
+@media (orientation: portrait) {
+  .hero--ck { display: flex; flex-direction: column; justify-content: flex-start; }
+  .hero--ck .hero__media { position: relative; inset: auto; flex: none; align-self: stretch; aspect-ratio: auto; margin: 0;
+    height: min(125vw, max(62.5vw, calc(100vh - var(--head) - var(--ruler) - 236px)));
+    height: min(125vw, max(62.5vw, calc(100svh - var(--head) - var(--ruler) - 236px))); background-position: 50% 50%; }
+  .hero--ck .hero__media::after { background: linear-gradient(180deg, rgba(12, 12, 12, 0) calc(100% - 32px), #0C0C0C 100%); }
+  .hero--ck .hero__in::before { display: none; }
+  .hero--ck .hero__in { padding-top: 16px; padding-bottom: 8px; }
+  .ckh__knob { top: 50%; }
+}
+@media (orientation: portrait) and (min-width: 600px) {
+  .hero--ck .hero__media { height: min(125vw, max(56vw, calc(100vh - var(--head) - var(--ruler) - 330px)));
+    height: min(125vw, max(56vw, calc(100svh - var(--head) - var(--ruler) - 330px))); }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  /* phones: no eyebrow; the price and the button straight under the sub line, the apps and the log line after them */
+  .hero--ck .hero__status { display: none; }
+  .hero--ck .hero__cta { order: -1; }
+}
+
 @media (max-width: 600px) {
   .hero__cta { justify-items: stretch; }
   .hero__alt { justify-self: start; }

@@ -1,4 +1,5 @@
-/* /color/ (Color Kit), page-only behaviour (9 Dec 2026, preview; rev 2). Runs after am-shop.js, needs nothing else.
+/* /color/ (Color Kit), page-only behaviour (9 Dec 2026, preview; rev 3). Runs after am-shop.js, needs nothing else.
+   0. The hero: Ben's footage moving, Color Kit on the left of the line, log on the right, drawn on one canvas.
    1. Before and after (Sony, and the upright iPhone frame): drag anywhere on the frame to move the line, log on the
       left, Color Kit on the right; each row of shot names swaps its pair (a pair loads only when hovered or picked).
    2. Try it on your clip: a still or a video frame, graded in the browser with WebGL2 from the camera's preview LUT.
@@ -11,9 +12,13 @@
   'use strict';
   var root = document.documentElement;
 
-  /* ---- a split line: press or drag anywhere on `box`; the position is a share of `frame`'s width ---- */
-  function splitter(box, frame, knob, onSet) {
-    var pos = 0.5, drag = null;
+  /* ---- a split line: press or drag anywhere on `box`; the position is a share of `frame`'s width.
+     opt.start: the first position (default the middle). opt.slop: a touch only takes the line once it has moved that
+     many px sideways (an upward or downward swipe stays a scroll; the handle itself takes it at once).
+     opt.grab: called when a hand or a key takes the line. ---- */
+  function splitter(box, frame, knob, onSet, opt) {
+    opt = opt || {};
+    var pos = opt.start == null ? 0.5 : opt.start, drag = null, wait = null;
     function set(p) {
       pos = Math.max(0, Math.min(1, p));
       frame.style.setProperty('--pos', (pos * 100).toFixed(3) + '%');
@@ -21,22 +26,40 @@
       if (onSet) onSet(pos);
     }
     function at(e) { var r = frame.getBoundingClientRect(); if (r.width) set((e.clientX - r.left) / r.width); }
+    function take(e) {
+      drag = e.pointerId; wait = null;
+      try { box.setPointerCapture(e.pointerId); } catch (x) {}
+      box.classList.add('is-live');
+      if (opt.grab) opt.grab();
+      at(e);
+    }
     box.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 || box.classList.contains('is-empty')) return;
-      drag = e.pointerId;
-      try { box.setPointerCapture(e.pointerId); } catch (x) {}
-      box.classList.add('is-live'); at(e);
+      if (opt.slop && e.pointerType === 'touch' && !(knob && knob.contains(e.target))) { wait = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+      take(e);
       if (e.pointerType === 'mouse') e.preventDefault();
     });
-    box.addEventListener('pointermove', function (e) { if (drag === e.pointerId) at(e); });
-    function end(e) { if (drag !== e.pointerId) return; drag = null; box.classList.remove('is-live'); }
+    box.addEventListener('pointermove', function (e) {
+      if (drag === e.pointerId) { at(e); return; }
+      if (!wait || wait.id !== e.pointerId) return;
+      var dx = Math.abs(e.clientX - wait.x), dy = Math.abs(e.clientY - wait.y);
+      if (dx > opt.slop && dx > dy) take(e);
+      else if (dy > opt.slop) wait = null;
+    });
+    function end(e) {
+      if (wait && wait.id === e.pointerId) wait = null;
+      if (drag !== e.pointerId) return;
+      drag = null; box.classList.remove('is-live');
+    }
     box.addEventListener('pointerup', end);
     box.addEventListener('pointercancel', end);
     box.addEventListener('lostpointercapture', end);
     if (knob) knob.addEventListener('keydown', function (e) {
       var k = { ArrowLeft: -0.05, ArrowRight: 0.05, Home: -1, End: 1 }[e.key];
       if (!k) return;
-      e.preventDefault(); set(pos + k);
+      e.preventDefault();
+      if (opt.grab) opt.grab();
+      set(pos + k);
     });
     set(pos);
     return { get: function () { return pos; }, set: set };
@@ -48,6 +71,171 @@
       i.onload = function () { res(i); }; i.onerror = rej; i.src = src;
     });
   }
+
+  /* ================= 0. the hero: Ben's footage, Color Kit on the left of the line, log on the right =================
+     One side-by-side file per orientation: [Color Kit half | 16 px gutter | log half]. The video only feeds the
+     canvas (it plays under the graded first frame); the canvas paints both halves from the same frame with the same
+     cover-fit maths, the source kept 2 px inside each half so the gutter never shows, even at 0% and 100%. The canvas
+     fades in once a real frame is on it (line at 100%, so it equals the backdrop), then the line slides in from the
+     right edge to rest. Off screen or in a hidden tab the video pauses and nothing paints. */
+  var hero = document.getElementById('ckHero');
+  if (hero) (function () {
+    var FILES = {
+      wide: { src: '/assets/color/hero/ck-hero-wide.mp4', w: 1280, h: 720, log: 1296, rest: 0.78 },
+      tall: { src: '/assets/color/hero/ck-hero-tall.mp4', w: 720, h: 900, log: 736, rest: 0.75 }
+    };
+    var EDGE = 2;                                        /* source px kept clear inside each half */
+    var vid = hero.querySelector('.ckh__v'), cv = hero.querySelector('.ckh__cv'), knob = hero.querySelector('.ckh__knob');
+    var labs = [].slice.call(hero.querySelectorAll('.ckh__lab')), words = hero.parentNode.querySelector('.hero__in');
+    var ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx || !vid.canPlayType || !vid.canPlayType('video/mp4') || !window.matchMedia) return;
+    var upright = matchMedia('(orientation: portrait)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    var file = null, pos = 1, k = 1, bw = 0, bh = 0, cssW = 0, cssH = 0, cut = -1, geo = [];
+    var shown = false, proven = false, played = false, touched = false, inView = true, dirty = false, lastT = -1;
+    var raf = 0, vfcOn = false, lastVfc = 0, hasVfc = 'requestVideoFrameCallback' in HTMLVideoElement.prototype, useRaf = !hasVfc;
+
+    var sp = splitter(hero, hero, knob, function (p) { pos = p; dirty = true; queue(); labels(); },
+      { start: 1, slop: 8, grab: function () { touched = true; } });
+
+    /* the canvas backing: its CSS size x the screen's pixel ratio (2 at most), never more pixels than the source shows */
+    function size() {
+      cssW = hero.clientWidth; cssH = hero.clientHeight;
+      if (!file || !cssW || !cssH) return false;
+      var cover = Math.max(cssW / file.w, cssH / file.h);
+      k = Math.min(Math.min(window.devicePixelRatio || 1, 2), 1 / cover);
+      var w = Math.max(1, Math.round(cssW * k)), h = Math.max(1, Math.round(cssH * k));
+      if (w === bw && h === bh) return false;
+      bw = cv.width = w; bh = cv.height = h; cut = -1;
+      return true;
+    }
+    function measure() {
+      geo = labs.map(function (l) { return [l.offsetLeft, l.offsetLeft + l.offsetWidth]; });
+      /* wide screens: the handle halfway down the footage above the words, the line stopping at the rule over the
+         price row (it never runs through the small print) */
+      var row = words && words.querySelector('.hero__row');
+      if (!upright.matches && row) {
+        hero.style.setProperty('--knob-y', Math.max(60, Math.round(words.offsetTop / 2)) + 'px');
+        hero.style.setProperty('--line-end', Math.max(0, Math.round(hero.getBoundingClientRect().bottom - row.getBoundingClientRect().top)) + 'px');
+      } else { hero.style.removeProperty('--knob-y'); hero.style.removeProperty('--line-end'); }
+      labels();
+    }
+    /* a label shows only while its side is 10% or more and the whole label fits on that side */
+    function labels() {
+      if (!cssW || !geo.length) return;
+      var x = pos * cssW;
+      labs.forEach(function (l, i) {
+        var g = geo[i], ok = i === 0 ? pos >= 0.1 && g[1] + 12 <= x : 1 - pos >= 0.1 && g[0] - 12 >= x;
+        l.classList.toggle('is-off', !ok);
+      });
+    }
+
+    /* both halves, one frame: x < line from the Color Kit half, x >= line from the log half */
+    function paint() {
+      if (!file || !bw || vid.readyState < 2) return false;
+      var s = Math.max(bw / file.w, bh / file.h);                     /* backing px per source px */
+      var sw = bw / s, sh = bh / s, sx = (file.w - sw) / 2, sy = (file.h - sh) / 2;
+      var x0 = Math.max(sx, EDGE), x1 = Math.min(sx + sw, file.w - EDGE);
+      var d0 = (x0 - sx) * s, d1 = (x1 - sx) * s, c = Math.round(pos * bw);
+      function half(off, a, b) {
+        if (b <= a) return;
+        ctx.save(); ctx.beginPath(); ctx.rect(a, 0, b - a, bh); ctx.clip();
+        /* a crop that reaches the outer 2 px: the last clear column is stretched over that sliver */
+        if (d0 > 0) ctx.drawImage(vid, off + x0, sy, 1, sh, 0, 0, Math.ceil(d0) + 1, bh);
+        if (d1 < bw) ctx.drawImage(vid, off + x1 - 1, sy, 1, sh, Math.floor(d1) - 1, 0, bw - Math.floor(d1) + 1, bh);
+        ctx.drawImage(vid, off + x0, sy, x1 - x0, sh, d0, 0, d1 - d0, bh);
+        ctx.restore();
+      }
+      half(0, 0, c); half(file.log, c, bw);
+      if (c !== cut) {
+        /* the hairline sits on the painted boundary, snapped to the screen's pixels */
+        cut = c; var r = window.devicePixelRatio || 1;
+        hero.style.setProperty('--cut', (Math.round((c / k - 0.5) * r) / r).toFixed(2) + 'px');
+      }
+      return true;
+    }
+    /* the box can change size while no frame runs (a background tab): every paint checks it first */
+    function draw() {
+      if (hero.clientWidth !== cssW || hero.clientHeight !== cssH) size();
+      if (paint() && !shown) { if (proven) reveal(); else check(); }
+    }
+    /* show only a real frame: every pixel of the middle row opaque, and not all black (once this browser has
+       drawn one, later swaps of the file show straight away) */
+    function check() {
+      var d, lit = 0;
+      try { d = ctx.getImageData(0, bh >> 1, bw, 1).data; } catch (e) { return; }
+      for (var i = 0; i < d.length; i += 4) { if (d[i + 3] !== 255) return; if (d[i] + d[i + 1] + d[i + 2] > 24) lit++; }
+      if (lit * 8 < bw) return;
+      proven = true; reveal();
+    }
+    function reveal() {
+      shown = true;
+      hero.classList.remove('is-empty'); hero.classList.add('is-on');
+      measure();
+      if (!played) { played = true; if (still.matches) sp.set(file.rest); else intro(); }
+    }
+    /* the line slides in from the right edge to rest, once, after the canvas has faded in */
+    function intro() {
+      var t0 = 0;
+      function step(now) {
+        if (touched) return;
+        if (!t0) t0 = now + 400;
+        var t = Math.max(0, Math.min(1, (now - t0) / 1100));
+        sp.set(1 + (file.rest - 1) * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* paint on every new frame (requestVideoFrameCallback), or each animation frame while playing where it's missing */
+    function queue() { if (!raf) raf = requestAnimationFrame(tick); }
+    function tick() {
+      raf = 0;
+      var t = vid.currentTime;
+      if (dirty || (useRaf && t !== lastT)) { dirty = false; lastT = t; draw(); }
+      if (useRaf && live()) queue();
+    }
+    function onFrame() { vfcOn = false; lastVfc = Date.now(); dirty = false; draw(); arm(); }
+    function arm() {
+      if (!live()) return;
+      if (useRaf) queue();
+      else if (!vfcOn) { vfcOn = true; vid.requestVideoFrameCallback(onFrame); }
+    }
+    function live() { return inView && !document.hidden && !vid.paused; }
+    /* play only while the hero is on screen and the tab is visible */
+    function sync() {
+      if (!file) return;
+      if (inView && !document.hidden) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      else vid.pause();
+    }
+
+    /* the wide file, or the tall one on upright screens; swapped (same time, same line) if that changes */
+    function pick() {
+      var f = upright.matches ? FILES.tall : FILES.wide;
+      if (f === file) return;
+      var t = file ? vid.currentTime : 0;
+      file = f; shown = false; bw = bh = 0;
+      hero.classList.remove('is-on'); hero.classList.add('is-empty');
+      if (!touched && played) sp.set(f.rest);
+      vid.muted = true;
+      vid.src = f.src;
+      if (t) vid.addEventListener('loadedmetadata', function () { try { vid.currentTime = t; } catch (e) {} }, { once: true });
+      size(); sync();
+    }
+
+    vid.addEventListener('loadeddata', function () { size(); draw(); });
+    vid.addEventListener('seeked', draw);
+    vid.addEventListener('playing', function () {
+      arm();
+      /* a browser that doesn't report frames for this video: fall back to animation frames */
+      if (!useRaf) { var at = Date.now(); setTimeout(function () { if (!useRaf && live() && lastVfc < at) { useRaf = true; queue(); } }, 900); }
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }).observe(hero);
+    document.addEventListener('visibilitychange', sync);
+    addEventListener('resize', function () { if (size()) draw(); else { dirty = true; queue(); } if (shown) measure(); });
+    if (upright.addEventListener) upright.addEventListener('change', pick); else if (upright.addListener) upright.addListener(pick);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (shown) measure(); });
+    pick();
+  })();
 
   /* ================= 1. before and after (the Sony frame and the upright iPhone frame) =================
      Each .cba has its own row of shot names (.pairs[data-for=id]); its first pair is in the HTML (lazy), the rest
