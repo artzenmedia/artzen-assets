@@ -205,6 +205,128 @@
     (more.closest('.rvs__more') || more).remove();
   });
 
+  /* ---- /sfx: hear it first. Each row plays its sample; the waveform is the real peaks, played bars go white and a
+     blue playhead runs across. One sample at a time; click the waveform to seek ---- */
+  (function () {
+    var rows = [].slice.call(document.querySelectorAll('.smp__row')); if (!rows.length) return;
+    var PLAY = '<path d="M3 1.5v13l11-6.5z"/>', PAUSE = '<path d="M3 1.5h3.5v13H3zM9.5 1.5H13v13H9.5z"/>', cur = null;
+    function stop(st) { if (!st) return; cancelAnimationFrame(st.raf); st.audio.pause(); st.audio.currentTime = 0; st.paint(0); st.row.classList.remove('is-on'); st.btn.querySelector('svg').innerHTML = PLAY; st.btn.setAttribute('aria-label', 'Play ' + st.name); }
+    rows.forEach(function (row) {
+      var btn = row.querySelector('.smp__play'), wave = row.querySelector('.smp__wave'), head = row.querySelector('.smp__head');
+      var peaks = (row.getAttribute('data-peaks') || '').split(',').map(Number).filter(function (n) { return !isNaN(n); });
+      var bars = peaks.map(function (p) { var b = document.createElement('i'); b.style.height = Math.max(8, p * 100) + '%'; wave.insertBefore(b, head); return b; });
+      var audio = new Audio(row.getAttribute('data-src')); audio.preload = 'none';
+      var st = { row: row, btn: btn, audio: audio, raf: 0, name: (row.querySelector('.smp__name') || {}).textContent || 'sample',
+        paint: function (f) { var n = Math.round(f * bars.length); bars.forEach(function (b, i) { b.classList.toggle('played', i < n); }); head.style.left = (f * 100).toFixed(2) + '%'; } };
+      function start() {
+        stop(cur); cur = st; row.classList.add('is-on'); btn.querySelector('svg').innerHTML = PAUSE; btn.setAttribute('aria-label', 'Stop ' + st.name);
+        var p = audio.play(); if (p && p.catch) p.catch(function () {});
+        (function tick() { if (audio.duration) st.paint(audio.currentTime / audio.duration); st.raf = requestAnimationFrame(tick); })();
+      }
+      btn.addEventListener('click', function () { if (cur === st) { stop(st); cur = null; } else start(); });
+      wave.addEventListener('click', function (e) {
+        var r = wave.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        if (cur !== st) start();
+        st.paint(f);
+        if (audio.duration) audio.currentTime = f * audio.duration;
+        else audio.addEventListener('loadedmetadata', function () { audio.currentTime = f * audio.duration; }, { once: true });
+      });
+      audio.addEventListener('ended', function () { if (cur === st) { stop(st); cur = null; } });
+    });
+  })();
+
+  /* ---- /sfx: before / after. Drag anywhere to compare; grabbing the handle also turns the sound on, and you hear
+     whichever side fills more of the frame. Resets once it leaves the screen ---- */
+  (function () {
+    var ba = document.getElementById('ba'); if (!ba) return;
+    var before = ba.querySelector('.ba__before'), after = ba.querySelector('.ba__after'), knob = ba.querySelector('.ba__knob');
+    var pos = 50, drag = null, live = false, side = null, started = false;
+    function play() { if (started) return; started = true; [before, after].forEach(function (v) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
+    function sound() {
+      if (!live) { before.muted = after.muted = true; return; }
+      var s = pos < 50 ? 'after' : 'before'; if (s === side) return; side = s;
+      if (s === 'after') { after.currentTime = before.currentTime; before.muted = true; after.muted = false; }
+      else { before.currentTime = after.currentTime; after.muted = true; before.muted = false; }
+    }
+    function set(p) { pos = Math.max(0, Math.min(100, p)); ba.style.setProperty('--pos', pos + '%'); knob.setAttribute('aria-valuenow', String(Math.round(pos))); sound(); }
+    function at(e) { var r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+    function sync() { var t = (side === 'after' ? after : before).currentTime; before.currentTime = after.currentTime = t; [before, after].forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
+    knob.addEventListener('pointerdown', function (e) { e.stopPropagation(); drag = e.pointerId; play(); if (!live) { live = true; ba.classList.add('is-live'); } try { ba.setPointerCapture(e.pointerId); } catch (x) {} sync(); at(e); });
+    ba.addEventListener('pointerdown', function (e) { drag = e.pointerId; play(); try { ba.setPointerCapture(e.pointerId); } catch (x) {} if (live) sync(); at(e); });
+    ba.addEventListener('pointermove', function (e) { if (drag === e.pointerId) at(e); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { ba.addEventListener(t, function () { drag = null; }); });
+    /* the two cuts drift apart a little while they loop; pull the silent one back to the one you hear */
+    [before, after].forEach(function (v) { v.addEventListener('timeupdate', function () {
+      var lead = side === 'after' ? after : before, other = lead === after ? before : after;
+      if (v === lead && Math.abs(other.currentTime - lead.currentTime) > .12) other.currentTime = lead.currentTime;
+    }); });
+    knob.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowLeft' ? -5 : e.key === 'ArrowRight' ? 5 : 0; if (!k) return;
+      e.preventDefault(); play(); if (!live) { live = true; ba.classList.add('is-live'); sync(); } set(pos + k);
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) return;
+      drag = null; live = false; started = false; side = null; ba.classList.remove('is-live');
+      [before, after].forEach(function (v) { v.muted = true; try { v.pause(); v.currentTime = 0; } catch (x) {} });
+      set(50);
+    }, { rootMargin: '-60px 0px' }).observe(ba);
+  })();
+
+  /* ---- /sfx: look inside a folder. Hover (mouse) or tap shows that folder's contents in a square panel ---- */
+  (function () {
+    var items = [].slice.call(document.querySelectorAll('[data-inside]')); if (!items.length) return;
+    var hover = matchMedia('(hover: hover)').matches, peek = document.createElement('div'), img = new Image(), cur = null, mx = 0, my = 0, mouse = false, y0 = 0;
+    peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true'); img.alt = ''; peek.appendChild(img); document.body.appendChild(peek);
+    var warm = function () { items.forEach(function (f) { new Image().src = f.getAttribute('data-inside'); }); };
+    if ('IntersectionObserver' in window) { var wo = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { wo.disconnect(); warm(); } }, { rootMargin: '800px 0px' }); items.forEach(function (f) { wo.observe(f); }); } else warm();
+    function place() {
+      if (!cur) return;
+      var w = peek.offsetWidth, h = peek.offsetHeight, l, t;
+      if (mouse && !cur.classList.contains('bonus__peek')) { l = mx + 14; t = my + 14; if (l + w > innerWidth - 12) l = mx - w - 14; if (t + h > innerHeight - 12) t = my - h - 14; }
+      else {
+        /* above the folder if it fits, else below, else wherever it covers least */
+        var r = cur.getBoundingClientRect(); l = r.left + r.width / 2 - w / 2; t = r.top - h - 12;
+        if (t < 80) t = r.bottom + 12 + h <= innerHeight - 12 ? r.bottom + 12 : Math.min(r.top - h - 12, innerHeight - h - 12);
+      }
+      peek.style.left = Math.max(12, Math.min(l, innerWidth - w - 12)) + 'px'; peek.style.top = Math.max(80, Math.min(t, innerHeight - h - 12)) + 'px';
+    }
+    function show(f) {
+      if (cur) cur.classList.remove('is-open'); cur = f; f.classList.add('is-open'); y0 = scrollY;
+      var src = f.getAttribute('data-inside');
+      if (img.getAttribute('src') === src && img.complete) { peek.classList.add('show'); place(); return; }
+      peek.classList.remove('show'); img.onload = function () { if (cur === f) { peek.classList.add('show'); place(); } }; img.src = src;
+    }
+    function hide() { if (cur) cur.classList.remove('is-open'); cur = null; peek.classList.remove('show'); }
+    items.forEach(function (f) {
+      if (hover) {
+        f.addEventListener('mouseenter', function (e) { mouse = true; mx = e.clientX; my = e.clientY; show(f); });
+        f.addEventListener('mousemove', function (e) { mouse = true; mx = e.clientX; my = e.clientY; place(); });
+        f.addEventListener('mouseleave', hide);
+      }
+      f.addEventListener('click', function (e) { e.stopPropagation(); if (!e.detail) mouse = false; if (cur === f && peek.classList.contains('show')) hide(); else show(f); });
+    });
+    document.addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    /* a panel pinned to its folder (tap, keyboard, the bonus) would float off it on scroll, so it closes */
+    addEventListener('scroll', function () { if (cur && (!mouse || cur.classList.contains('bonus__peek')) && Math.abs(scrollY - y0) > 40) hide(); }, { passive: true });
+  })();
+
+  /* ---- /sfx: the reels play muted; "Sound on" unmutes one (and mutes the other); off again once it leaves the screen ---- */
+  (function () {
+    var btns = [].slice.call(document.querySelectorAll('.reel__snd')); if (!btns.length) return;
+    function label(b, on) { b.textContent = on ? 'Sound off' : 'Sound on'; b.setAttribute('aria-pressed', String(on)); }
+    btns.forEach(function (b) {
+      var v = b.closest('.reel').querySelector('video');
+      b.addEventListener('click', function () {
+        var on = v.muted;
+        btns.forEach(function (o) { if (o !== b) { o.closest('.reel').querySelector('video').muted = true; label(o, false); } });
+        v.muted = !on; label(b, on);
+        if (on) { v.setAttribute('data-inview', ''); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].intersectionRatio < .5 && !v.muted) { v.muted = true; label(b, false); } }, { threshold: [0, .5, 1] }).observe(v);
+    });
+  })();
+
   /* ---- buy bar: on once the hero has scrolled past (it never sits on the video), off again at the closing buy box ---- */
   var bar = document.getElementById('bar'), heroA = document.querySelector('.hero') || document.getElementById('heroActions'), finA = document.getElementById('finalActions');
   if (bar && heroA && finA && 'IntersectionObserver' in window) {
