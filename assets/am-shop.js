@@ -59,6 +59,9 @@
     }, { rootMargin: '600px 0px' });
     vids.forEach(function (v) { io.observe(v); });
   }
+  document.querySelectorAll('.hero__v').forEach(function (v) {
+    v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+  });
   function kick() {
     document.querySelectorAll('video[data-inview]').forEach(function (v) {
       if (!v.paused || !v.offsetParent) return;

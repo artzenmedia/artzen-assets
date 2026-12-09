@@ -109,7 +109,9 @@ html.is-scrubbing { -webkit-user-select: none; user-select: none; }
 .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; height: calc(100svh - var(--head) - var(--ruler)); min-height: 600px; max-height: 1000px; overflow: hidden; background: var(--bg); }
 .hero__media { position: relative; z-index: -1; flex: 1 1 auto; min-height: 0; margin-bottom: -112px; overflow: hidden;
   background: var(--bg) url(/assets/posters/hero-cover.jpg) 50% 50% / cover no-repeat; }
-.hero__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
+.hero__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
+.hero__v.is-on { opacity: 1; } /* shown once it really plays: a device that can't play WebM keeps the poster */
+@media (prefers-reduced-motion: reduce) { .hero__v { transition: none; } }
 .hero__v--wide { object-position: 50% 50%; }
 .hero__v--tall { display: none; }
 .hero__media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
